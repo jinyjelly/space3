@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우주정거장 뉴턴-7 탈출 (중3 2단원)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060a14;--pn:#0f1a33;--pn2:#16264a;--ln:#2c4a86;--cy:#5ee7ff;--am:#ffc857;--pk:#ff5d8f;--ok:#6ef2a6;--tx:#e8f1ff;--mu:#8fa6cf}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans KR",system-ui,sans-serif}
+body{min-height:100vh;background:radial-gradient(1000px 520px at 50% -10%,#14275a,transparent 70%),var(--bg)}
+#app{max-width:1000px;margin:0 auto;padding:10px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.top h1{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:32px;margin:0;color:var(--cy);letter-spacing:1px;text-shadow:0 0 14px rgba(94,231,255,.55)}
+.where{font-size:15px;color:var(--am);border:1px solid #6a5420;background:#1a1608;padding:3px 10px;border-radius:99px}
+.sp{flex:1}
+.o2{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mu)}
+.o2 b{display:block;width:120px;height:11px;border:1px solid var(--ln);background:#0a1226;border-radius:99px;overflow:hidden}
+.o2 b i{display:block;height:100%;background:linear-gradient(90deg,#2fd4a0,#5ee7ff);transition:width .3s,background .3s}
+.o2.low b i{background:linear-gradient(90deg,#ff5d8f,#ff9a5d)}
+.tb{font:inherit;font-weight:700;font-size:13.5px;color:var(--tx);background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:7px 12px;cursor:pointer}
+.tb:hover{background:var(--pn2)}
+.tb:focus-visible,.btn:focus-visible,.opt:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+#stage{position:relative;border:2px solid var(--ln);border-radius:12px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #000,0 16px 40px rgba(0,0,0,.6),0 0 30px rgba(94,231,255,.08)}
+#sc{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+.hs{cursor:pointer}
+.hs .lb{font-size:13px;fill:#cfe3ff;text-anchor:middle;font-weight:700;paint-order:stroke;stroke:#050914;stroke-width:3px;pointer-events:none}
+.hs:hover .gl,.hs:focus .gl{filter:drop-shadow(0 0 8px #5ee7ff)}
+.hs:hover .lb{fill:#fff}
+.hs.off{cursor:default;opacity:.8}
+.blink{animation:bl 1.2s ease-in-out infinite}
+@keyframes bl{50%{opacity:.35}}
+.flt{animation:fl 2.4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-6px)}}
+#toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);max-width:82%;padding:9px 16px;background:rgba(10,20,44,.95);border:1px solid var(--cy);color:var(--tx);font-size:14.5px;line-height:1.6;text-align:center;word-break:keep-all;opacity:0;transition:opacity .3s;pointer-events:none;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+#toast.show{opacity:1}
+#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .5s}
+#alarm{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 0 rgba(255,60,100,0);transition:box-shadow .15s}
+#alarm.on{box-shadow:inset 0 0 70px 18px rgba(255,60,100,.55)}
+.deck{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;padding:10px 6px;margin-top:8px;background:#0a1226;border:1px solid var(--ln);border-radius:10px}
+.cd{flex:none;width:38px;height:46px;border-radius:5px;background:#0f1a33;border:1px dashed #2a3a62;display:grid;place-items:center;font-size:14px;color:#3a4c78}
+.cd.got{background:linear-gradient(160deg,#17315f,#0f2447);border:1px solid var(--cy);color:var(--cy);cursor:pointer;font-weight:700;box-shadow:0 0 8px rgba(94,231,255,.25)}
+.cd.sol{background:linear-gradient(160deg,#124a35,#0c3324);border-color:var(--ok);color:var(--ok);box-shadow:0 0 8px rgba(110,242,166,.25)}
+.mini{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--mu)}.mmk{position:relative;flex:1;height:10px;border:1px solid var(--ln);background:#0a1226;border-radius:99px}.mmk i{position:absolute;top:1px;width:6px;height:6px;border-radius:50%;transform:translateX(-50%)}.mmk b{position:absolute;top:-4px;width:12px;height:16px;border-radius:5px;background:var(--cy);transform:translateX(-50%);box-shadow:0 0 8px var(--cy)}
+.ctrl{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap}.cb{font:inherit;font-weight:700;font-size:15px;min-width:64px;padding:9px 14px;background:var(--pn);color:var(--tx);border:1px solid var(--ln);border-radius:8px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}.cb:active{background:var(--pn2)}
+.hs .hl{fill:none;stroke:#ffc857;stroke-width:2;stroke-dasharray:5 5;opacity:0;pointer-events:none}.hs.near .hl{opacity:1}.hs.near .lb{fill:#ffc857}
+.keys{text-align:center;font-size:12.5px;color:var(--mu);margin-top:8px;word-break:keep-all}
+#veil{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:12px;background:rgba(2,5,14,.84);backdrop-filter:blur(2px)}
+#veil[hidden]{display:none}
+#card{position:relative;width:min(780px,100%);max-height:92vh;overflow:auto;padding:20px 22px 16px;color:var(--tx);background:linear-gradient(170deg,#12214a,#0b1431);border:1px solid var(--cy);border-radius:14px;box-shadow:0 0 0 1px #000,0 30px 60px rgba(0,0,0,.8),0 0 40px rgba(94,231,255,.15);animation:pop .25s ease-out}
+#card.wide{width:min(1100px,100%)}
+@keyframes pop{0%{opacity:0;transform:scale(.96)}100%{opacity:1;transform:none}}
+#card.shake{animation:sh .35s}
+@keyframes sh{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:10px;border-bottom:1px solid #254178;padding-bottom:8px}
+.hd h2{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:26px;margin:0;flex:1;color:var(--cy)}
+.x{width:34px;height:34px;border:1px solid var(--ln);background:transparent;color:var(--cy);font-size:20px;cursor:pointer;border-radius:50%}
+.lead{margin:0 0 10px;font-size:15px;line-height:1.7;color:#bcd0f3;word-break:keep-all}
+.btn{font:inherit;font-weight:700;font-size:15px;padding:9px 18px;border:1px solid var(--cy);background:linear-gradient(180deg,#1b5e8a,#12426a);color:#fff;cursor:pointer;border-radius:8px}
+.btn:hover{filter:brightness(1.15)}.btn.ghost{background:transparent;color:var(--cy)}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.msg{min-height:1.5em;text-align:center;margin:10px 0 6px;font-size:15px;word-break:keep-all}
+.msg.good{color:var(--ok);font-weight:700}.msg.bad{color:var(--pk);font-weight:700}
+.photo{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start}
+@media (max-width:760px){.photo{grid-template-columns:1fr}}
+.dcard{background:#f3f8ff;color:#10203f;border-radius:10px;padding:14px 16px;box-shadow:0 8px 20px rgba(0,0,0,.45);border-top:6px solid var(--cy);position:relative}
+.dcard:before{content:"DATA CARD";position:absolute;top:-1px;right:10px;font-size:10px;letter-spacing:2px;color:#4b78b8;transform:translateY(-100%)}
+.pq{font-size:16.5px;line-height:1.9;word-break:keep-all;min-height:150px}
+.pq b{display:block;margin-bottom:8px;line-height:1.7}.pq .fr{font-size:.85em}
+.back{min-height:230px;padding:16px;background:#071026;border:1px solid #1e3a6e;border-radius:10px;font-family:"Noto Sans KR",monospace;font-size:15px;line-height:1.8;color:#b8f5d0;word-break:keep-all}
+.back .sig{display:block;text-align:right;color:var(--am);margin-top:6px;font-size:13px}
+.back.hidden{display:grid;place-items:center;text-align:center;color:var(--mu)}
+.back.reveal{animation:dec 1.1s steps(14) }
+@keyframes dec{0%{color:transparent;text-shadow:0 0 12px #5ee7ff}100%{color:#b8f5d0}}
+.wg{background:rgba(120,170,255,.07);border:1px solid #23407a;border-radius:10px;padding:12px;margin:6px 0}
+.wg svg{display:block;width:100%;height:auto}
+.opt{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:70px;border:1px solid var(--ln);padding:8px 12px;margin:4px;background:#0f1d3d;color:var(--tx);cursor:pointer;font:inherit;font-size:16px;border-radius:8px}
+.opt:hover{background:#17306a}
+.opt.on{background:#1b4a86;border-color:var(--cy);box-shadow:0 0 10px rgba(94,231,255,.4)}
+.opt.done{background:#0f4a34;border-color:var(--ok)}
+.opt.off{opacity:.35}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;font-size:.88em;margin:0 2px}.fr span:first-child{border-bottom:1.2px solid currentColor;padding:0 3px}
+.grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:320px;margin:0 auto}
+.cnd{aspect-ratio:1;border-radius:6px;border:2px solid #2c4a86;background:#0a1226;cursor:pointer}
+.cnd.on{background:linear-gradient(135deg,#ffe58a,#ff9f3a);box-shadow:0 0 14px #ffb347;border-color:#ffd37a}
+.slots{display:flex;gap:6px;justify-content:center;align-items:center;font-size:24px;flex-wrap:wrap}
+.slot{min-width:96px;min-height:54px;border:2px dashed var(--cy);display:grid;place-items:center;font-size:18px;cursor:pointer;background:#0a1633;padding:4px;border-radius:8px}
+.keyb{display:flex;gap:3px;justify-content:center;flex-wrap:wrap}
+.pk{width:40px;height:84px;background:#12244a;border:1px solid var(--ln);border-radius:8px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-weight:700;cursor:pointer;color:var(--tx)}
+.pk:hover{background:#1b3a7a}.pk.hit{background:#1b6a8a;border-color:var(--cy)}
+.nbg{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.nb{aspect-ratio:4/5;display:grid;place-items:center;font-weight:700;font-size:16px;border:1px dashed #2a3a62;border-radius:6px;color:#3a4c78}
+.nb.got{border:1px solid var(--cy);background:#12285a;color:var(--cy);cursor:pointer}.nb.sol{background:#0f4a34;border-color:var(--ok);color:var(--ok)}
+.hint{border-left:4px solid var(--am);background:rgba(255,200,87,.08);padding:9px 12px;margin:8px 0;font-size:15px;line-height:1.6;word-break:keep-all;border-radius:0 8px 8px 0}
+.bar{height:16px;border:1px solid var(--ln);border-radius:99px;background:#0a1226;overflow:hidden;position:relative;margin:12px 0}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--cy);width:0}
+.bar u{position:absolute;top:0;bottom:0;background:rgba(110,242,166,.55);border-left:2px solid var(--ok);border-right:2px solid var(--ok)}
+.bar s{position:absolute;top:-3px;bottom:-3px;width:5px;background:#fff;border-radius:3px;box-shadow:0 0 8px #fff}
+.screen{position:fixed;inset:0;z-index:30;display:grid;place-items:center;overflow:auto;padding:16px;background:radial-gradient(800px 460px at 50% 30%,#16306a,#04070f 70%)}
+.screen[hidden]{display:none}
+.sbox{width:min(760px,100%);text-align:center}
+.sbox h1{font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:min(76px,11vw);line-height:1.15;margin:8px 0 6px;color:var(--cy);text-shadow:0 0 26px rgba(94,231,255,.7)}
+.sub{margin:0 0 14px;color:var(--am);font-size:15px;word-break:keep-all}
+.story{text-align:left;padding:16px 20px;line-height:1.85;font-size:15.5px;word-break:keep-all;color:#d6e4ff;background:rgba(15,26,51,.85);border:1px solid var(--ln);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.story b{color:var(--am)}
+.hero{width:min(520px,100%);display:block;margin:0 auto}
+</style>
+</head>
+<body>
+<div id="app">
+ <div class="top"><h1>우주정거장 뉴턴-7</h1><span class="where" id="where">1층 · 도킹 베이</span><span class="sp"></span>
+  <span class="o2" id="o2w">산소 <b><i id="o2Bar" style="width:100%"></i></b></span>
+  <button class="tb" id="hintBtn" type="button">힌트</button><button class="tb" id="nbBtn" type="button">카드첩</button><button class="tb" id="sndBtn" type="button">소리 켬</button></div>
+ <div id="stage"><svg id="sc" viewBox="0 0 960 540" role="img" aria-label="우주정거장 내부 장면. 장치를 눌러 살펴본다."></svg><div id="alarm"></div><div id="toast" role="status"></div><div id="fade"></div></div>
+ <div class="mini"><span class="mmt">탐험 지도</span><div class="mmk" id="mmk"></div><span class="mmc" id="mmcnt">기록 0/12</span></div>
+ <div class="ctrl"><button class="cb" data-k="left" type="button" aria-label="왼쪽으로 걷기">◀ 걷기</button><button class="cb" data-k="right" type="button" aria-label="오른쪽으로 걷기">걷기 ▶</button><button class="cb" data-k="act" type="button">살피기</button></div>
+ <div class="deck" id="deck"></div>
+ <div class="keys">좌우로 걸어 다니며 탐험하자 (← → / A D, 화면을 눌러도 걸어간다) · E 또는 Space 로 살피기 · 반짝이는 장치와 기록 단말 !, 산소 탱크를 찾아보자 · 틀리면 산소가 줄어든다</div>
+</div>
+<div id="veil" hidden><div id="card" role="dialog" aria-modal="true" aria-labelledby="cTitle"></div></div>
+<div class="screen" id="intro"><div class="sbox">
+ <svg class="hero" viewBox="0 0 520 200" aria-hidden="true"><rect width="520" height="200" fill="#050a18"/><g fill="#fff" opacity=".8"><circle cx="40" cy="30" r="1.2"/><circle cx="120" cy="70" r="1"/><circle cx="210" cy="24" r="1.4"/><circle cx="330" cy="50" r="1"/><circle cx="470" cy="28" r="1.2"/><circle cx="420" cy="90" r="1"/><circle cx="60" cy="130" r="1"/></g><circle cx="430" cy="160" r="90" fill="#1d5fb0"/><path d="M360 130q40-30 90-10 30 14 50 46-60 40-140 4z" fill="#2f9a6a" opacity=".8"/><circle cx="430" cy="160" r="90" fill="none" stroke="#7ad7ff" stroke-width="3" opacity=".5"/>
+  <g transform="translate(120 70)"><rect x="-70" y="-6" width="140" height="12" rx="5" fill="#8fa6cf"/><rect x="-18" y="-26" width="36" height="52" rx="10" fill="#d6e4ff" stroke="#5ee7ff" stroke-width="2"/><rect x="-92" y="-18" width="22" height="36" fill="#1d4f9a" stroke="#5ee7ff"/><rect x="70" y="-18" width="22" height="36" fill="#1d4f9a" stroke="#5ee7ff"/><circle cx="0" cy="-4" r="8" fill="#0b1431" stroke="#5ee7ff"/><circle cx="0" cy="-4" r="3" fill="#ff5d8f" class="blink"/></g></svg>
+ <h1>우주정거장 뉴턴-7</h1>
+ <p class="sub">중3 수학 · 2단원 다항식의 곱셈과 인수분해 대단원 마무리</p>
+ <div class="story">수학 연구용 우주정거장 <b>뉴턴-7</b>. 점검을 나온 당신의 뒤에서 도킹 베이의 문이 <b>철컥</b> 잠겼다. 관리 AI <b>아리</b>가 오류를 일으켜 모든 구역을 봉쇄하고, 산소가 서서히 줄어들고 있다.<br>
+ 아리는 정거장 곳곳에 <b>데이터 카드 열아홉 장</b>을 흩어 놓았다. 카드 앞면에는 문제가, 뒷면에는 <b>복호화</b>해야만 읽히는 아리의 암호 메시지가 있다.<br>
+ 드론을 붙잡고, 환기구를 열고, 밸브를 돌려야 카드가 나온다. 숨은 기록 단말과 산소 탱크도 찾아보자. 정거장을 걸어 다니며 구석구석 탐험하자. 2층부터는 문제 하나를 풀어야 다음 카드가 나타난다. 틀리면 산소가 줄어드니 침착하게. 구명정을 타고 탈출하자!</div>
+ <div class="row" style="margin-top:16px"><button class="btn" id="startBtn" type="button" style="font-size:18px">정거장 입장</button><button class="btn ghost" id="newBtn" type="button" hidden>처음부터</button></div>
+</div></div>
+<div class="screen" id="win" hidden><div class="sbox">
+ <svg class="hero" viewBox="0 0 520 200" aria-hidden="true"><rect width="520" height="200" fill="#050a18"/><circle cx="130" cy="140" r="95" fill="#1d5fb0"/><path d="M60 120q40-30 90-10 30 14 50 46-60 40-140 4z" fill="#2f9a6a" opacity=".8"/><g transform="translate(330 70) rotate(-25)"><path d="M-40 0q40-30 80 0l-10 22h-60z" fill="#e8f1ff" stroke="#5ee7ff" stroke-width="2"/><circle cx="0" cy="-2" r="8" fill="#12234a" stroke="#5ee7ff"/><path d="M-36 20l-40 20 30-4M36 20l40 20-30-4" fill="#ff9a5d"/></g><g fill="#fff"><circle cx="60" cy="30" r="1.4"/><circle cx="240" cy="20" r="1.2"/><circle cx="460" cy="50" r="1.4"/><circle cx="420" cy="150" r="1.2"/></g></svg>
+ <h1>탈출 성공!</h1><div class="story" id="winStory"></div>
+ <div class="row" style="margin-top:16px"><button class="btn" id="againBtn" type="button">처음부터 다시</button></div>
+</div></div>
+<script>
+'use strict';
+function frc(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>';}
+var PROB={
+1:'<b>1. 다음 중 옳은 것을 모두 고르시오. (정답 2개)</b>① (x+2)² = x²+4<br>② (x−3)² = x²−6x+9<br>③ (x+1)(x−1) = x²+1<br>④ (2x+1)(2x−1) = 2x²−1<br>⑤ (x+2)(x+5) = x²+7x+10',
+2:'<b>2. 다음 식 중 완전제곱식인 것을 모두 고르시오. (정답 4개)</b>x²+4x+16, &nbsp; x²+4x+4, &nbsp; x²+6x+36, &nbsp; x²−6x+9, &nbsp; x²−5x+25, &nbsp; 9x²+6x+1, &nbsp; x²+9, &nbsp; 4x²−12x+9, &nbsp; x²−2x−1, &nbsp; 4x²+4x+4, &nbsp; x²−x+1, &nbsp; 9x²−12x+16',
+3:'<b>3. x²+kx+24가 계수가 정수인 두 일차식의 곱으로 인수분해되도록 하는 자연수 k의 값을 모두 구하시오.</b>',
+4:'<b>4. 곱셈 공식을 이용하여 1002×998을 계산하시오.</b>',
+5:'<b>5. (x+3)(x−5) = x²+ax+b일 때, ab의 값을 구하시오.</b>',
+6:'<b>6. 다음 중 인수분해가 옳지 않은 것을 모두 고르시오. (정답 3개)</b>① x²−9 = (x+3)(x−3)<br>② x²+8x+16 = (x+4)²<br>③ x²+6x+9 = (x+6)(x+3)<br>④ 4x²−1 = (2x+1)(2x−1)<br>⑤ x²−x−6 = (x−2)(x+3)<br>⑥ x²−4x+4 = (x+2)²<br>⑦ 2x²−8 = 2(x+2)(x−2)',
+7:'<b>7. 다음 식 A~E를 분류하시오.</b>A: x²+10x+25 &nbsp; B: x²−49 &nbsp; C: x²+x+1 &nbsp; D: 3x²+6x &nbsp; E: x²+3x+5<br>(1) 완전제곱식 (2) (제곱)−(제곱) 꼴 (3) 계수가 정수인 일차식의 곱으로 인수분해되지 않는 식 (4) 공통인수로 묶어 인수분해되는 식',
+8:'<b>8. 인수분해 공식을 이용하여 다음 다섯 식의 값을 구하고, 작은 것부터 차례로 쓰시오.</b>101²−99², &nbsp; 75²−25², &nbsp; 63²−37², &nbsp; 32²−28², &nbsp; 15²−5²',
+9:'<b>9. 인수분해 공식을 이용하여 다음 다섯 식의 값을 구하고, 작은 것부터 차례로 쓰시오.</b>A: 37²+2×37×3+3² &nbsp; B: 55²−2×55×5+5² &nbsp; C: 98²+2×98×2+2² &nbsp; D: 73²−2×73×3+3² &nbsp; E: 14²+2×14×1+1²',
+10:'<b>10. x²+ax−10 = (x+5)(x+b)일 때, b의 값을 구하시오.</b>',
+11:'<b>11. 다음을 계산하시오.</b>(1) (x+2)(x−2) − (x²−4)<br>(2) (x−3)² − (x²−6x+9)',
+12:'<b>12. x=20일 때, 인수분해를 이용하여 x²+x의 값을 구하시오.</b>',
+13:'<b>13. x+y=−2, x−y=0.6일 때, x²−y²의 값을 구하시오.</b>',
+14:'<b>14. x²+kx+16이 완전제곱식일 때, 양수 k의 값을 구하시오.</b>',
+15:'<b>15. x²−5x+6 = (x−a)(x−b)일 때, a−b의 값을 구하시오. (단, a&lt;b)</b>',
+16:'<b>16. (x+3)(x−3)(x²+9)을 전개하시오.</b>',
+17:'<b>17. x=6일 때, x²−6x+9의 값을 구하시오.</b>',
+18:'<b>18. 다음 두 다항식을 각각 세 일차식의 곱으로 인수분해하시오.</b>(1) x³+x²−4x−4<br>(2) x³−x²−4x+4',
+19:'<b>19. a=2, b=−3일 때, (a+b)²−(a−b)²의 값을 구하시오.</b>'
+};
+var NOTE={
+1:'옳은 것을 골랐는가?\n[도킹 베이] 정비 로봇 여섯 대가 식을 하나씩 달고 충전 중이다. 로봇들은 "전개하면 같은 식"인 파트너하고만 도킹한다.\n여섯 대를 세 쌍으로 짝지어라.',
+2:'완전제곱식을 골랐는가?\n보관함에는 식이 적힌 잠금 카드 열두 장이 꽂혀 있다. 완전제곱식이 적힌 카드만 모두 뽑아라. 하나라도 틀리면 경보가 울린다.',
+3:'k의 값을 모두 구했는가?\n전원 패널의 스위치마다 수가 하나씩 적혀 있다. 방금 구한 k의 값이 적힌 스위치만 켜라.',
+4:'계산 결과를 구했는가?\n도킹 비콘 버튼에는 0부터 9까지 수가 적혀 있다. 계산 결과의 각 자리 숫자를 앞에서부터 차례로 눌러라. 틀리면 처음부터.',
+5:'ab의 값을 구했는가?\n연료 캡슐 열두 개에 수가 하나씩 적혀 있다. 고른 캡슐의 수를 모두 곱한 값이 5번 문제의 ab와 같도록 캡슐을 고르라.',
+6:'옳지 않은 것을 골랐다면 인수분해를 다시 전개해 확인하는 법을 안다.\n컨테이너 일곱 개에 식이 새겨져 있다. 인수분해가 옳지 않은 컨테이너만 모두 투기(제거)하라. 옳은 식을 건드리면 모두 복구된다.',
+7:'식을 바르게 분류했는가?\n우주인 다섯(A~E)을 격납실에 배정하라. 빨강 격납실은 완전제곱식, 파랑은 (제곱)−(제곱) 꼴, 하양은 인수분해되지 않는 식, 검정은 공통인수로 묶는 식의 자리다.',
+8:'큰 수끼리의 제곱의 차를 간단히 구했는가?\n항법 창밖의 행성 다섯이 각자 식을 띄우고 있다. 값이 작은 행성부터 큰 행성까지 차례로 스캔하라.',
+9:'완전제곱식을 이용해 값을 구했는가?\n온도 센서 다섯 개에는 식이 하나씩 적혀 있다. 값이 작은 센서부터 큰 센서까지 차례로 눌러라.',
+10:'b의 값을 구했는가?\n승강기는 정수 층에만 멈춘다. 지하 1층은 −1층, 지하 2층은 −2층이다.\nb의 층의 단추를 눌러라.',
+11:'두 식을 모두 계산했는가? 두 식의 값은 모두 0이다.\n코어 냉각은 양쪽 반응로에 넣은 에너지 셀의 합이 모두 0일 때만 안정된다. 셀 여덟 개를 네 개씩 나눠 넣어라.',
+12:'값을 구했는가? 그 수를 소인수분해하라.\n소수 패널(2, 3, 5, 7, 11, 13) 중 그 소인수 패널을 지수만큼 눌러라. 소인수가 아닌 패널을 누르면 처음부터. 다 눌렀으면 메인 스위치를 올려라.',
+13:'값을 구했는가?\n냉각수는 온도가 그 값 °C일 때만 안정된다. 냉각 조절기를 그 온도에 맞춰라.',
+14:'k의 값을 구했는가?\n주파수 다이얼은 선택한 수가 k일 때만 맑은 신호를 낸다. 알맞은 수를 선택하라.',
+15:'a−b의 값을 구했는가?\n그 값의 층으로 가라. 승강기는 정수 층에만 멈춘다.',
+16:'전개한 결과를 구했는가?\n관제 모듈은 "먼저 묶은 두 모듈의 곱이 x²−9가 되도록" 꽂아야 인식된다. 모듈 셋을 괄호 자리에 꽂아라.',
+17:'값을 구했는가? 그 값은 한 변이 어떤 자연수인 정사각형의 넓이와 같다.\n태양광 패널 격자는 바로 그 넓이만큼의 패널이 "정사각형 모양"으로 켜져야 활성화된다.',
+18:'두 식을 모두 인수분해했는가?\n주 엔진에는 (1)의 세 일차식 코어를, 보조 엔진에는 (2)의 세 일차식 코어를 넣어라. 같은 코어를 두 엔진에 함께 넣어도 된다.',
+19:'값을 구했는가?\n구명정은 계산한 순서 그대로 발사 단계를 점화해야 열린다. 가장 먼저 계산하는 것부터 차례로 점화하라.\n순서가 맞으면 해치에 숫자들이 떠오른다. 네가 구한 답과 같은 숫자를 눌러라.'
+};
+var SOLVED={1:'s1',2:'s2',3:'s3',4:'s4',5:'s5',6:'p6',7:'p7',8:'p8',9:'p9',10:'p10',11:'p11',12:'p12',13:'p13',14:'p14',15:'p15',16:'p16',17:'p17',18:'p18',19:'win'};
+var KEY='newton7_g3_v1';
+var WHERE=['1층 · 도킹 베이','2층 · 거주 모듈','지하 2층 · 에너지 코어','지하 1층 · 관제실'];
+var $=function(i){return document.getElementById(i);};
+var S;
+function fresh(){return{r:0,probs:[],f:{},o2:100,errs:0,hints:0,hn:{},t0:Date.now(),started:false,win:false,
+ logs:[],got:[],x:120,pair:null,keys:[],candIdx:[],pno:[],umb:[],blk:[],dolls:[-1,-1,-1,-1,-1],gh:[],th:[],plate:[0,0,0,0,0,0,0,0],brick:[0,0,0,0,0,0],temp:0,tomb:[-1,-1,-1],grid:[],lan:[[],[]],rit:[],burn:[]};}
+S=fresh();
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.f){var b=fresh();for(var k in b)if(o[k]!==undefined)b[k]=o[k];S=b;}}}catch(e){}}
+function save(){try{if(typeof P!=='undefined')S.x=P.x;localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function found(k){return S.probs.indexOf(k)>=0;}
+function F(k){return !!S.f[k];}
+function setF(k){S.f[k]=1;save();renderUI();}
+/* ===== sound ===== */
+var AC=null,SND=true;
+function tone(f,d,t,v){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.1,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+(d||.3));o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+(d||.3));}catch(e){}}
+function good(){[523,659,784,1046].forEach(function(f,i){setTimeout(function(){tone(f,.3,'triangle',.09);},i*100);});}
+function buzz(){tone(120,.35,'sawtooth',.09);setTimeout(function(){tone(90,.35,'sawtooth',.07);},120);}
+function blip(){tone(880,.08,'square',.04);}
+var BG={on:false,g:null,dl:null,nodes:[],timer:null,i:2};
+var BGN=[261.63,293.66,329.63,392,440,523.25,587.33,659.25,784,880];
+function bgNote(){if(!BG.on||!AC)return;
+ if(Math.random()>.2){BG.i=Math.max(0,Math.min(BGN.length-1,BG.i+[-3,-2,-1,1,2,3,4][Math.floor(Math.random()*7)]));var f=BGN[BG.i],t=AC.currentTime;
+  [[1,.07,'sine'],[2,.02,'sine']].forEach(function(h){var o=AC.createOscillator(),g=AC.createGain();o.type=h[2];o.frequency.value=f*h[0];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(h[1],t+.02);g.gain.exponentialRampToValueAtTime(.0005,t+1.6);o.connect(g);g.connect(BG.g);g.connect(BG.dl);o.start(t);o.stop(t+1.7);});}
+ BG.timer=setTimeout(bgNote,450+Math.random()*900);}
+function bgStart(){if(!SND||BG.on)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+ var g=AC.createGain();g.gain.setValueAtTime(0,AC.currentTime);g.gain.linearRampToValueAtTime(.6,AC.currentTime+3);g.connect(AC.destination);
+ var dl=AC.createDelay(1.5);dl.delayTime.value=.33;var fb=AC.createGain();fb.gain.value=.45;var lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(g);
+ BG.g=g;BG.dl=dl;BG.nodes=[];
+ [[65.41,'sine',.05,.05],[98,'sine',.035,.08],[130.81,'triangle',.02,.11],[196,'sine',.018,.07],[246.94,'sine',.012,.09]].forEach(function(d){var o=AC.createOscillator(),og=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();o.type=d[1];o.frequency.value=d[0];og.gain.value=d[2];l.frequency.value=d[3];lg.gain.value=d[2]*.7;l.connect(lg);lg.connect(og.gain);o.connect(og);og.connect(g);o.start();l.start();BG.nodes.push(o,l);});
+ BG.on=true;BG.timer=setTimeout(bgNote,1200);}catch(e){}}
+function bgStop(){if(!BG.on)return;BG.on=false;clearTimeout(BG.timer);try{BG.g.gain.cancelScheduledValues(AC.currentTime);BG.g.gain.setValueAtTime(BG.g.gain.value,AC.currentTime);BG.g.gain.linearRampToValueAtTime(0,AC.currentTime+.4);var ns=BG.nodes;setTimeout(function(){ns.forEach(function(n){try{n.stop();}catch(e){}});},500);}catch(e){}}
+/* ===== toast / oxygen ===== */
+var toastT;function toast(t){var e=$('toast');e.innerHTML=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove('show');},Math.max(2700,t.length*80));}
+function wrong(t){S.o2=Math.max(0,S.o2-12);S.errs++;buzz();var a=$('alarm');a.classList.add('on');setTimeout(function(){a.classList.remove('on');},350);var ex='';if(S.o2<=0){S.o2=60;ex=' …산소 경보! 아리가 보조 탱크를 열어 산소가 조금 회복되었다.';}save();renderUI();if(t!==false&&t)toast(t+ex);}
+/* ===== modal ===== */
+var veil=$('veil'),cardEl=$('card');
+function hd(t){return '<div class="hd"><h2 id="cTitle">'+t+'</h2><button class="x" type="button" id="xBtn" aria-label="닫기">×</button></div>';}
+function openCard(h,wide){cardEl.className=wide?'wide':'';cardEl.innerHTML=h;veil.hidden=false;var x=$('xBtn');if(x)x.onclick=closeCard;}
+function closeCard(){stopMini();veil.hidden=true;cardEl.innerHTML='';renderUI();}
+function isOpen(){return !veil.hidden;}
+function screensOn(){return !$('intro').hidden||!$('win').hidden;}
+veil.addEventListener('click',function(e){if(e.target===veil)closeCard();});
+function msg(t,ok){var m=$('msg');if(!m)return;m.className='msg '+(ok?'good':'bad');m.innerHTML=t;if(!ok){cardEl.classList.remove('shake');void cardEl.offsetWidth;cardEl.classList.add('shake');}}
+function foot(main){return '<p class="msg" id="msg" role="status"></p><div class="row">'+(main||'')+'<button class="btn ghost" id="okBtn" type="button">닫기</button></div>';}
+function bindOk(){$('okBtn').onclick=closeCard;}
+function lead(t){return '<p class="lead">'+t+'</p>';}
+function needCard(k,t){if(found(k))return false;toast(t||'이 장치를 풀려면 단서가 필요하다. 근처에서 데이터 카드를 찾아보자.');return true;}
+function riddle(k){return NOTE[k].replace(/\n/g,'<br>')+'<span class="sig">— 아리 (관리 AI)</span>';}
+function showProb(k,ld){var b=S.burn.indexOf(k)>=0;
+ openCard(hd('데이터 카드 · '+k)+(ld?lead(ld):'')+'<div class="photo"><div class="dcard"><div class="pq">'+PROB[k]+'</div></div><div><div class="back'+(b?'':' hidden')+'" id="back">'+(b?riddle(k):'<div>카드 뒷면은 암호로 잠겨 있다.<br><br><button class="btn" id="burnBtn" type="button">🔓 복호화</button></div>')+'</div></div></div>'+foot(),true);bindOk();
+ if(!b)$('burnBtn').onclick=function(){S.burn.push(k);save();blip();var e=$('back');e.className='back reveal';e.innerHTML=riddle(k);};
+ if(F(SOLVED[k]))msg('이 카드의 암호는 이미 풀었다.',true);}
+function getCard(k,ld){var nw=!found(k);if(nw){S.probs.push(k);save();good();}showProb(k,nw?(ld||'데이터 카드를 찾았다! 앞면의 문제를 풀고, 뒷면을 복호화해 보자.'):'이미 챙긴 카드다.');renderUI();}
+/* ===== mini actions to obtain cards ===== */
+var MINI=null;
+function stopMini(){if(MINI){clearInterval(MINI);MINI=null;}}
+function miniTap(title,ld,n,done){var c=0;openCard(hd(title)+lead(ld)+'<div class="wg"><div class="bar"><i id="mb" style="width:0"></i></div><div class="row"><button class="btn" id="tapB" type="button" style="font-size:20px;padding:14px 34px">누르기 (0/'+n+')</button></div></div>'+foot());bindOk();
+ $('tapB').onclick=function(){c++;blip();$('mb').style.width=(c/n*100)+'%';this.textContent='누르기 ('+c+'/'+n+')';if(c>=n){closeCard();done();}};}
+function miniTiming(title,ld,done){var pos=0,dir=1,zl=38+Math.floor(Math.random()*20),zw=18;
+ openCard(hd(title)+lead(ld)+'<div class="wg"><div class="bar"><u style="left:'+zl+'%;width:'+zw+'%"></u><s id="mk" style="left:0"></s></div><div class="row"><button class="btn" id="goB" type="button" style="font-size:20px;padding:14px 34px">지금!</button></div></div>'+foot());bindOk();
+ stopMini();MINI=setInterval(function(){pos+=dir*1.9;if(pos>=100){pos=100;dir=-1;}if(pos<=0){pos=0;dir=1;}var m=$('mk');if(m)m.style.left=pos+'%';},24);
+ $('goB').onclick=function(){if(pos>=zl&&pos<=zl+zw){stopMini();closeCard();done();}else{msg('타이밍이 어긋났다! 초록 구간에서 눌러 보자.');buzz();}};}
+function miniHold(title,ld,ms,done){var t0=0,tm=null;openCard(hd(title)+lead(ld)+'<div class="wg"><div class="bar"><i id="mb" style="width:0"></i></div><div class="row"><button class="btn" id="holdB" type="button" style="font-size:20px;padding:14px 34px;touch-action:none">꾹 누르고 있기</button></div></div>'+foot());bindOk();
+ var b=$('holdB');function rel(){if(tm){clearInterval(tm);tm=null;stopMini();}var m=$('mb');if(m)m.style.width='0';}
+ b.addEventListener('pointerdown',function(e){e.preventDefault();t0=Date.now();stopMini();tm=MINI=setInterval(function(){var p=Math.min(1,(Date.now()-t0)/ms);var m=$('mb');if(m)m.style.width=(p*100)+'%';if(p>=1){clearInterval(tm);tm=null;MINI=null;closeCard();done();}},30);});
+ ['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,rel);});}
+/* ===== generic puzzles ===== */
+function multi(title,ld,items,key,correct,onOk,okMsg,badFn,btn){var st=S[key];if(!Array.isArray(st))st=S[key]=[];
+ function draw(){openCard(hd(title)+lead(ld)+'<div class="wg"><div class="row">'+items.map(function(it,i){return '<button class="opt'+(st.indexOf(i)>=0?' on':'')+'" data-i="'+i+'" type="button">'+it+'</button>';}).join('')+'</div></div>'+foot('<button class="btn" id="goBtn" type="button">'+(btn||'확인')+'</button>'));bindOk();
+  cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i,p=st.indexOf(i);if(p>=0)st.splice(p,1);else st.push(i);save();blip();draw();};});
+  $('goBtn').onclick=function(){var ok;if(typeof correct==='function')ok=correct(st);else{var a=st.slice().sort(function(x,y){return x-y;}).join(),c=correct.slice().sort(function(x,y){return x-y;}).join();ok=a===c;}if(ok){onOk();msg(okMsg,true);}else{msg(badFn(st));wrong(false);}};}draw();}
+function seq(title,ld,items,order,key,onOk,okMsg,badMsg){var st=S[key]||(S[key]=[]);
+ function draw(){openCard(hd(title)+lead(ld)+'<div class="wg"><div class="row">'+items.map(function(it,i){var p=st.indexOf(i);return '<button class="opt'+(p>=0?' done':'')+'" data-i="'+i+'" type="button">'+(p>=0?'<b>'+(p+1)+'</b> ':'')+it+'</button>';}).join('')+'</div></div>'+foot('<button class="btn ghost" id="rs" type="button">처음부터</button>'));bindOk();
+  $('rs').onclick=function(){st.length=0;save();draw();};
+  cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(st.indexOf(i)>=0)return;st.push(i);var n=st.length;tone(400+n*80,.12,'triangle');if(st[n-1]!==order[n-1]){st.length=0;save();draw();msg(badMsg);wrong(false);return;}save();if(n===order.length){onOk();draw();msg(okMsg,true);return;}draw();};});}draw();}
+function gcd(a,b){return b?gcd(b,a%b):a;}
+/* ===== puzzles ===== */
+var KIDS=['x²−4','(x+3)²','x²+5x+4','(x+1)(x+4)','x²+6x+9','(x−2)(x+2)'],KG=[1,0,2,2,0,1];
+function openRobots(){if(F('s1')){toast('정비 로봇들이 짝을 지어 나란히 충전 중이다.');return;}if(needCard(1))return;
+ var pair=S.pair||(S.pair=[-1,-1,-1,-1,-1,-1]),sel=-1;
+ function draw(){var cols=['#ff5d8f','#5ee7ff','#6ef2a6'];openCard(hd('정비 로봇 도킹')+lead('로봇을 하나 고르고, 파트너가 될 로봇을 고르면 도킹한다. 도킹한 로봇을 다시 누르면 분리된다.')+'<div class="wg"><div class="row">'+KIDS.map(function(n,i){var p=pair[i];return '<button class="opt'+(sel===i?' on':'')+'" data-i="'+i+'" type="button" style="font-size:17px;min-width:124px;'+(p>=0?'border:3px solid '+cols[Math.min(i,p)%3]:'')+'">🤖 '+n+'</button>';}).join('')+'</div></div>'+foot('<button class="btn" id="goBtn" type="button">도킹 시작</button>'));bindOk();
+  cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(pair[i]>=0){var j=pair[i];pair[i]=-1;pair[j]=-1;sel=-1;save();draw();return;}if(sel<0){sel=i;draw();return;}if(sel===i){sel=-1;draw();return;}pair[i]=sel;pair[sel]=i;sel=-1;blip();save();draw();};});
+  $('goBtn').onclick=function(){if(pair.indexOf(-1)>=0){msg('아직 파트너가 없는 로봇이 있다.');return;}var bad=[];for(var i=0;i<6;i++)if(i<pair[i]&&KG[i]!==KG[pair[i]])bad.push(KIDS[i]+'과 '+KIDS[pair[i]]);
+   if(!bad.length){setF('s1');good();msg('세 쌍이 모두 도킹 성공! 에어록의 잠금 하나가 풀렸다.',true);}else{msg(bad.join(', ')+' 쌍은 도킹이 거부됐다. 전개한 결과가 서로 다르다!');wrong(false);}};}
+ draw();}
+function openLockers(){if(F('s2')){toast('필요한 잠금 카드를 모두 뽑았다.');return;}if(needCard(2))return;
+ var ks=['x²+4x+16','x²+4x+4','x²+6x+36','x²−6x+9','x²−5x+25','9x²+6x+1','x²+9','4x²−12x+9','x²−2x−1','4x²+4x+4','x²−x+1','9x²−12x+16'];
+ multi('보관함','완전제곱식이 적힌 잠금 카드를 모두 고르자. 다시 누르면 제자리에 꽂는다.',ks.map(function(n){return '💳 '+n;}),'keys',[1,3,5,7],function(){setF('s2');good();},'카드 꾸러미를 뽑자 에어록의 잠금 하나가 풀렸다!',function(){return '삐이— 경보! 완전제곱식인 것만 골라야 한다. (□±△)² 꼴로 나타낼 수 있는지 살펴보자.';},'카드 뽑기');}
+function openPower(){if(F('s3')){toast('스위치 네 개가 초록색으로 켜져 있다.');return;}if(needCard(3))return;
+ var ns=[5,10,7,14,18,11,9,25,12,21,16,8];
+ multi('전원 패널','3번 문제의 k의 값이 적힌 스위치를 켜자. 다시 누르면 끈다.',ns.map(function(n){return '🔌 '+n;}),'candIdx',[1,3,5,7],function(){setF('s3');good();},'네 개의 스위치가 동시에 켜지며 에어록의 잠금 하나가 풀렸다!',function(){return '퍽— 과부하로 전원이 모두 꺼졌다. 곱이 24, 합이 k인 두 자연수를 찾아보자.';},'전원 투입');}
+function openBeacon(){if(F('s4')){toast('도킹 비콘이 규칙적으로 깜빡인다.');return;}if(needCard(4))return;
+ var seqA=[9,9,9,9,9,6],pl=[];
+ function draw(){openCard(hd('도킹 비콘')+lead('4번 문제의 계산 결과를 각 자리 숫자로 앞에서부터 차례로 보내자. 틀린 신호가 나가면 처음부터다.')+'<div class="wg"><div class="keyb">'+Array.from({length:10},function(_,i){return '<div class="pk" data-n="'+i+'" role="button" tabindex="0">'+i+'</div>';}).join('')+'</div><p style="text-align:center;margin:8px 0 0">보낸 신호: '+(pl.join(' · ')||'-')+'</p></div>'+foot());bindOk();
+  cardEl.querySelectorAll('[data-n]').forEach(function(e){e.onclick=function(){var n=+e.dataset.n;tone(220*Math.pow(2,(n+2)/12),.25,'triangle',.08);pl.push(n);if(pl[pl.length-1]!==seqA[pl.length-1]){pl=[];draw();msg('삑— 잘못된 신호! 처음부터 다시.');wrong(false);return;}if(pl.length===seqA.length){setF('s4');draw();good();msg('비콘이 응답했다! 에어록의 잠금 하나가 풀렸다.',true);return;}draw();};});}
+ draw();}
+function openFuel(){if(F('s5')){toast('연료 캡슐이 장전되어 빛나고 있다.');return;}if(needCard(5))return;
+ var us=[2,3,5,6,10,15,4,9,7,14,25,12],L=30;
+ function prod(st){return st.reduce(function(m,i){return m*us[i];},1);}
+ multi('연료 저장고','고른 캡슐의 수를 모두 곱하면 5번 문제의 ab가 되어야 한다.',us.map(function(n){return '🔋 '+n;}),'umb',function(st){return st.length>0&&prod(st)===L;},function(){setF('s5');good();},'캡슐들이 연결되며 에어록의 마지막 잠금이 풀렸다!',function(st){var p=prod(st);if(!st.length)return '아직 캡슐을 하나도 고르지 않았다.';if(L%p===0)return '출력 부족! 곱이 모자라다.';if(p%L===0)return '과충전 경고! 곱이 넘친다.';return '규격 불일치! 곱이 ab와 맞지 않는다.';},'캡슐 장전');}
+function airlock(){var n=['s1','s2','s3','s4','s5'].filter(F).length;if(n===5){go(1);return;}
+ openCard(hd('잠긴 에어록')+lead('에어록 문에 잠금 다섯 개가 걸려 있다. 잠금마다 도킹 베이의 장치와 이어져 있다.')+'<div class="wg"><div class="row">'+[['s1','정비 로봇'],['s2','보관함'],['s3','전원 패널'],['s4','도킹 비콘'],['s5','연료 저장고']].map(function(s){return '<span class="opt'+(F(s[0])?' done':'')+'">'+(F(s[0])?'🔓 ':'🔒 ')+s[1]+'</span>';}).join('')+'</div></div>'+foot());bindOk();}
+var BLK=['x²−9=(x+3)(x−3)','x²+8x+16=(x+4)²','x²+6x+9=(x+6)(x+3)','4x²−1=(2x+1)(2x−1)','x²−x−6=(x−2)(x+3)','x²−4x+4=(x+2)²','2x²−8=2(x+2)(x−2)'];
+function openCargo(){if(F('p6')){toast('남은 컨테이너가 가지런히 쌓여 있다.');return;}if(needCard(6))return;
+ openCard(hd('화물 컨테이너')+lead('인수분해가 옳지 않은 컨테이너를 투기하자. 모두 복구하려면 "모두 복구".')+'<div class="wg"><div class="row">'+BLK.map(function(b,i){var d=S.blk.indexOf(i)>=0;return '<button class="opt'+(d?' off':'')+'" data-i="'+i+'" type="button">'+(d?'💥 ':'📦 ')+b+'</button>';}).join('')+'</div></div>'+foot('<button class="btn ghost" id="rs" type="button">모두 복구</button><button class="btn" id="goBtn" type="button">이대로 확정</button>'));bindOk();
+ cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(S.blk.indexOf(i)>=0)return;if([0,1,3,6].indexOf(i)>=0){S.blk=[];save();openCargo();msg('그 컨테이너는 옳은 식이었다! 투기했던 컨테이너가 모두 복구되었다.');wrong(false);return;}S.blk.push(i);save();tone(150,.25,'sawtooth',.06);openCargo();};});
+ $('rs').onclick=function(){S.blk=[];save();openCargo();};
+ $('goBtn').onclick=function(){if(S.blk.slice().sort().join()==='2,4,5'){setF('p6');good();msg('옳은 식의 컨테이너만 남았다! 선반 틈에서 데이터 카드가 미끄러져 나왔다.',true);}else{msg('아직 옳지 않은 식의 컨테이너가 남아 있다.');wrong(false);}};}
+function openQuarters(){if(F('p7')){toast('우주인들이 각자 격납실에서 잠들었다.');return;}if(needCard(7))return;
+ var ch=['빨강(완전제곱식)','파랑(제곱−제곱)','하양(인수분해 불가)','검정(공통인수)'],cc=['#ff5d8f','#4a8aff','#e8f1ff','#7a7a8a'];
+ openCard(hd('우주인 격납실')+lead('우주인을 누를 때마다 배정되는 격납실이 바뀐다.')+'<div class="wg"><div class="row">'+['A','B','C','D','E'].map(function(n,i){var c=S.dolls[i];return '<button class="opt" data-i="'+i+'" type="button" style="min-width:128px;'+(c>=0?'border:3px solid '+cc[c]:'')+'">🧑‍🚀 우주인 '+n+'<br><small>'+(c<0?'(복도)':ch[c])+'</small></button>';}).join('')+'</div></div>'+foot('<button class="btn" id="goBtn" type="button">격납실 봉인</button>'));bindOk();
+ cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;S.dolls[i]=(S.dolls[i]+2)%5-1;save();blip();openQuarters();};});
+ $('goBtn').onclick=function(){if(S.dolls.join()==='0,1,2,3,2'){setF('p7');good();msg('모두 알맞은 격납실에 들어갔다! 빨강 격납실 서랍에서 데이터 카드가 나왔다.',true);}else{msg('경고음! 배정이 잘못된 우주인이 있다.');wrong(false);}};}
+var GH=[{v:'101²−99²'},{v:'75²−25²'},{v:'63²−37²'},{v:'32²−28²'},{v:'15²−5²'}],GH_ORDER=[4,3,0,2,1];
+function planetAct(i){if(!found(8)){toast('창밖에 행성이 보이지만 식이 흐릿하다. 단서가 필요하다.');return;}
+ var n=S.gh.length;if(GH_ORDER[n]!==i){S.gh=[];save();wrong('스캔 순서가 틀렸다! 항법 컴퓨터가 초기화되었다.');return;}
+ S.gh.push(i);save();tone(800-n*80,.2,'sine');if(S.gh.length===5){setF('p8');good();toast('다섯 행성을 모두 스캔했다! 항법 콘솔에서 데이터 카드가 출력되었다.');}else{toast(GH[i].v+' 행성 스캔 완료. ('+S.gh.length+'/5)');renderUI();}}
+function openSensors(){if(F('p9')){toast('온도 센서들이 안정적으로 작동 중이다.');return;}if(needCard(9))return;
+ seq('온도 센서','값이 작은 센서부터 차례로 누르자.',['37²+2×37×3+3²','55²−2×55×5+5²','98²+2×98×2+2²','73²−2×73×3+3²','14²+2×14×1+1²'],[4,0,1,3,2],'th',function(){setF('p9');good();},'센서 다섯 개가 차례로 "삑" 울리더니 패널 서랍에서 데이터 카드가 나왔다!','센서 오류! 순서가 틀렸다. 처음부터.');}
+var FLOORS=[3,2,1,-1,-2,-3];
+function openLift(k){var here=S.r===1?2:-2;if(F(SOLVED[k])&&false)return;
+ openCard(hd('중력 승강기')+lead('낡은 단추판. 지금 있는 곳은 '+(here>0?here+'층':'지하 '+(-here)+'층')+'이다. 1층 단추는 고장 났다.')+'<div class="wg"><div class="row" style="flex-direction:column">'+FLOORS.map(function(f){return '<button class="opt" data-f="'+f+'" type="button" style="min-width:170px">'+(f>0?f+'층':'지하 '+(-f)+'층 ('+f+'층)')+'</button>';}).join('')+'</div></div>'+foot());bindOk();
+ cardEl.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){var f=+b.dataset.f;
+  if(!found(k)){msg('단추를 눌렀지만 승강기가 "끼이익" 소리만 낸다. 어느 층으로 가야 할지 모른다.');return;}
+  if(k===10&&f===-2){setF('p10');closeCard();go(2);return;}if(k===15&&f===-1){setF('p15');closeCard();go(3);return;}
+  if(f===here){msg('이미 이 층이다.');return;}if(f===1){msg('1층 단추는 고장 났다.');return;}
+  msg('문이 열리자 진공 경고등과 함께 경보음이… 얼른 닫힘 단추를 눌렀다!');wrong(false);};});}
+var PLATES=[['+3',3],['−5',-5],['+4',4],['−2',-2],['+6',6],['−1',-1],['−7',-7],['+2',2]];
+function openCells(){if(F('p11')){toast('두 반응로가 안정적으로 돌아간다.');return;}if(needCard(11))return;
+ function sum(side){var s=0;S.plate.forEach(function(p,i){if(p===side)s+=PLATES[i][1];});return Math.round(s*1000)/1000;}
+ openCard(hd('에너지 셀 분배')+lead('셀을 누를 때마다 "보관함 → 반응로 A → 반응로 B" 순서로 옮겨진다.')+'<div class="wg"><div class="row">'+PLATES.map(function(p,i){var s=S.plate[i];return '<button class="opt" data-i="'+i+'" type="button" style="min-width:100px;'+(s===1?'background:#6a4a10;border-color:#ffc857':s===2?'background:#1b4a86;border-color:#5ee7ff':'')+'">⚡ '+p[0].replace(/(\d+)\/(\d+)/,function(_,a,b){return frc(a,b);})+'<br><small>'+['보관함','반응로 A','반응로 B'][s]+'</small></button>';}).join('')+'</div></div>'+foot('<button class="btn" id="goBtn" type="button">반응로 가동</button>'));bindOk();
+ cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;S.plate[i]=(S.plate[i]+1)%3;save();blip();openCells();};});
+ $('goBtn').onclick=function(){var l=S.plate.filter(function(p){return p===1;}).length,r=S.plate.filter(function(p){return p===2;}).length;if(l!==4||r!==4){msg('두 반응로에 셀을 네 개씩 넣어야 한다.');return;}if(Math.abs(sum(1))<1e-9&&Math.abs(sum(2))<1e-9){setF('p11');good();msg('두 반응로의 합이 모두 0! 코어가 안정되자 제어봉 아래에서 데이터 카드가 나왔다.',true);}else{msg('반응로가 불안정하다! 합이 0이 아닌 쪽이 있다.');wrong(false);}};}
+var BRK=[2,3,5,7,11,13];
+function openPanels(){if(F('p12')){toast('소수 패널 뒤에 구멍이 뚫려 있다.');return;}if(needCard(12))return;
+ openCard(hd('소수 패널')+lead('패널을 누르면 쑥 들어갔다가 돌아온다. 누른 횟수는 시스템이 기억한다. 다 눌렀으면 메인 스위치를 올리자.')+'<div class="wg"><div class="row">'+BRK.map(function(n,i){return '<button class="opt" data-i="'+i+'" type="button" style="min-width:80px;font-size:22px">'+n+'</button>';}).join('')+'</div></div>'+foot('<button class="btn ghost" id="rs" type="button">초기화</button><button class="btn" id="goBtn" type="button">메인 스위치</button>'));bindOk();
+ cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if([0,1,2,3].indexOf(i)<0){S.brick=[0,0,0,0,0,0];save();msg('삐— 잘못된 패널! 입력이 모두 초기화되었다. 처음부터.');wrong(false);return;}S.brick[i]++;save();tone(200,.1,'square',.06);msg('패널 '+BRK[i]+' 입력 완료.',true);};});
+ $('rs').onclick=function(){S.brick=[0,0,0,0,0,0];save();msg('입력이 초기화되었다.',true);};
+ $('goBtn').onclick=function(){if(S.brick.join()==='2,1,1,1,0,0'){setF('p12');good();msg('철컥! 메인 스위치가 올라가며 벽 속 비밀 칸에서 데이터 카드가 나왔다!',true);}else{S.brick=[0,0,0,0,0,0];save();msg('메인 스위치가 반응하지 않는다. 입력 횟수가 맞지 않아 초기화되었다.');wrong(false);}};}
+function openCoolant(){if(F('p13')){toast('냉각수가 안정적으로 순환한다.');return;}if(needCard(13))return;
+ function draw(){var v=S.temp;openCard(hd('냉각 조절기')+lead('다이얼로 냉각수 온도를 0.1 °C씩 바꾼다.')+'<div class="wg" style="text-align:center"><div style="font-size:44px;font-weight:700;color:var(--cy)">'+(v<0?'−':'')+Math.abs(v).toFixed(1)+' °C</div></div><div class="row">'+[[-1,'−1'],[-.1,'−0.1'],[.1,'+0.1'],[1,'+1']].map(function(d){return '<button class="btn ghost" data-d="'+d[0]+'" type="button">'+d[1]+'</button>';}).join('')+'</div>'+foot('<button class="btn" id="goBtn" type="button">온도 고정</button>'));bindOk();
+  cardEl.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){S.temp=Math.round((S.temp+(+b.dataset.d))*10)/10;S.temp=Math.max(-5,Math.min(5,S.temp));save();blip();draw();};});
+  $('goBtn').onclick=function(){if(Math.abs(S.temp+1.2)<1e-9){setF('p13');good();msg('냉각수가 안정되자 조절기 아래 서랍이 열리며 데이터 카드가 나왔다!',true);}else{msg('냉각 불안정! 이 온도가 아니다.');wrong(false);}};}
+ draw();}
+function openDial(){if(F('p14')){toast('주파수 신호가 맑게 울린다.');return;}if(needCard(14))return;
+ openCard(hd('주파수 다이얼')+lead('수를 하나 선택해 신호를 보낸다. 14번 문제의 k가 아니면 잡음이 난다.')+'<div class="wg"><div class="keyb">'+Array.from({length:21},function(_,i){var n=i-10;return '<div class="pk" data-n="'+n+'" role="button" tabindex="0" style="width:36px;height:64px;font-size:13px">'+(n<0?'−'+(-n):n)+'</div>';}).join('')+'</div></div>'+foot());bindOk();
+ cardEl.querySelectorAll('[data-n]').forEach(function(e){e.onclick=function(){var n=+e.dataset.n;tone(200+(n+10)*20,.35,'sawtooth',.05);if(n===8){setF('p14');good();msg('맑은 신호가 수신되었다! 통신 패널 안쪽에서 데이터 카드가 나왔다.',true);}else{msg('지지직— 잡음이다. 그 수가 아니다.');wrong(false);}};});}
+var TOMB=['x+3','x−3','x²+9'];
+function openModules(){if(F('p16')){toast('관제 모듈이 모두 인식되었다.');return;}if(needCard(16))return;
+ var t=S.tomb,sel=-1;
+ function lab(i){return TOMB[i].replace(/(\d+)\/(\d+)/,function(_,a,b){return frc(a,b);});}
+ function draw(){openCard(hd('관제 모듈 슬롯')+lead('모듈을 누른 뒤 슬롯을 누르면 그 자리에 꽂는다.')+'<div class="wg"><div class="row" style="margin-bottom:10px">'+[0,1,2].map(function(i){var used=t.indexOf(i)>=0;return '<button class="opt'+(sel===i?' on':'')+(used?' off':'')+'" data-i="'+i+'" type="button">🧩 '+lab(i)+'</button>';}).join('')+'</div>'+
+  '<div class="slots"><b>(</b><span class="slot" data-s="0">'+(t[0]>=0?lab(t[0]):'?')+'</span>×<span class="slot" data-s="1">'+(t[1]>=0?lab(t[1]):'?')+'</span><b>)</b>×<span class="slot" data-s="2">'+(t[2]>=0?lab(t[2]):'?')+'</span></div></div>'+foot('<button class="btn ghost" id="rs" type="button">모듈 빼기</button><button class="btn" id="goBtn" type="button">인식 시작</button>'));bindOk();
+  cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(t.indexOf(i)>=0)return;sel=i;draw();};});
+  cardEl.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){var s=+b.dataset.s;if(sel<0){t[s]=-1;save();draw();return;}t[s]=sel;sel=-1;save();blip();draw();};});
+  $('rs').onclick=function(){S.tomb=t=[-1,-1,-1];save();draw();};
+  $('goBtn').onclick=function(){if(t.indexOf(-1)>=0){msg('슬롯이 비어 있다.');return;}var pair=[t[0],t[1]].sort().join();if(pair==='0,1'){setF('p16');good();msg('(x+3)(x−3)=x²−9, 다시 ×(x²+9)=x⁴−81! 모듈이 인식되며 보관함에서 데이터 카드가 나왔다.',true);}else{msg('모듈이 거부되었다. "먼저 묶은 두 모듈의 곱이 x²−9가 아니잖아."');wrong(false);}};}
+ draw();}
+function openSolar(){if(F('p17')){toast('태양광 패널 격자가 환하게 켜졌다.');return;}if(needCard(17))return;
+ var g=S.grid;
+ openCard(hd('태양광 패널 격자')+lead('패널을 누르면 켜지고, 다시 누르면 꺼진다.')+'<div class="wg"><div class="grid6">'+Array.from({length:36},function(_,i){return '<button type="button" class="cnd'+(g.indexOf(i)>=0?' on':'')+'" data-i="'+i+'" aria-label="패널 '+(i+1)+'"></button>';}).join('')+'</div><p style="text-align:center;margin:8px 0 0">켜진 패널: <b>'+g.length+'</b>개</p></div>'+foot('<button class="btn ghost" id="rs" type="button">모두 끄기</button><button class="btn" id="goBtn" type="button">활성화</button>'));bindOk();
+ cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i,p=g.indexOf(i);if(p>=0)g.splice(p,1);else g.push(i);save();openSolar();};});
+ $('rs').onclick=function(){S.grid=[];save();openSolar();};
+ $('goBtn').onclick=function(){var ok=false;if(g.length===9){var xs=g.map(function(i){return i%6;}),ys=g.map(function(i){return Math.floor(i/6);});var x0=Math.min.apply(null,xs),y0=Math.min.apply(null,ys);ok=Math.max.apply(null,xs)-x0===2&&Math.max.apply(null,ys)-y0===2;}
+  if(ok){setF('p17');good();msg('정사각형 격자가 활성화되었다! 조명이 켜지며 데이터 카드가 출력되었다.',true);}else{msg('전력이 깜빡이다 꺼진다… 패널 수나 모양이 맞지 않는다.');wrong(false);}};}
+var FIRES=[['x+1',0],['x−1',1],['x+2',2],['x−2',3]];
+function openEngines(){if(F('p18')){toast('두 엔진이 힘차게 달아올랐다.');return;}if(needCard(18))return;
+ var L=S.lan;function lab(s){return s.replace(/(\d+)\/(\d+)/,function(_,a,b){return frc(a,b);});}
+ openCard(hd('주 엔진과 보조 엔진')+lead('엔진마다 에너지 코어를 세 개씩 넣는다. 같은 코어를 두 엔진에 함께 넣어도 된다(코어는 복제할 수 있다).')+
+  '<div class="wg"><b>🔥 주 엔진</b><div class="row">'+FIRES.map(function(f,i){return '<button class="opt'+(L[0].indexOf(i)>=0?' on':'')+'" data-l="0" data-i="'+i+'" type="button">🔷 '+lab(f[0])+'</button>';}).join('')+'</div><b>❄ 보조 엔진</b><div class="row">'+FIRES.map(function(f,i){return '<button class="opt'+(L[1].indexOf(i)>=0?' on':'')+'" data-l="1" data-i="'+i+'" type="button">🔷 '+lab(f[0])+'</button>';}).join('')+'</div></div>'+foot('<button class="btn" id="goBtn" type="button">점화 준비</button>'));bindOk();
+ cardEl.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){var l=+b.dataset.l,i=+b.dataset.i,p=L[l].indexOf(i);if(p>=0)L[l].splice(p,1);else L[l].push(i);save();openEngines();};});
+ $('goBtn').onclick=function(){if(L[0].length!==3||L[1].length!==3){msg('엔진마다 코어를 꼭 세 개씩 넣어야 한다.');return;}var a=L[0].slice().sort().join(),b=L[1].slice().sort().join();if(a==='0,2,3'&&b==='1,2,3'){setF('p18');good();msg('주 엔진은 금빛으로, 보조 엔진은 푸른빛으로 달아올랐다! 엔진 아래로 마지막 데이터 카드가 내려왔다.',true);}else{msg(a!=='0,2,3'?'주 엔진 출력이 불안하다. (1)의 세 일차식이 아니다.':'보조 엔진 출력이 불안하다. (2)의 세 일차식이 아니다.');wrong(false);}};}
+var RIT=['a+b의 값을 구한다','그 값을 제곱한다','a−b의 값을 구한다','그 값을 제곱한다','앞의 값에서 뒤의 값을 뺀다','4ab와 같은지 확인한다'];var RIT_SHOW=[4,0,5,2,1,3];
+function openPod(){if(F('win'))return;if(needCard(19,'구명정 해치 앞이다. 발사 단계를 알려 줄 데이터 카드가 필요하다.'))return;
+ if(F('ritual')){openFinal();return;}
+ var st=S.rit;
+ openCard(hd('구명정 발사 시퀀스')+lead('발사 단계를 차례로 점화하자. 순서가 틀리면 시퀀스가 초기화된다.')+'<div class="wg"><div class="row">'+RIT_SHOW.map(function(i){var p=st.indexOf(i);return '<button class="opt'+(p>=0?' done':'')+'" data-i="'+i+'" type="button" style="min-width:210px">'+(p>=0?'🔥 <b>'+(p+1)+'</b> ':'▫ ')+RIT[i]+'</button>';}).join('')+'</div></div>'+foot());bindOk();
+ cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(st.indexOf(i)>=0)return;st.push(i);tone(400+st.length*80,.15,'triangle');if(st[st.length-1]!==st.length-1){S.rit=[];save();openPod();msg('삐빅— 점화 순서 오류! 시퀀스가 초기화되었다.');wrong(false);return;}save();if(st.length===6){setF('ritual');good();openFinal();return;}openPod();};});}
+function openFinal(){openCard(hd('해치에 떠오른 숫자')+lead('점화가 끝나자 해치 화면에 숫자 다섯 개가 깜빡인다. 네가 구한 답을 눌러라.')+'<div class="wg"><div class="row">'+[24,-12,-24,12,-6].map(function(v,i){return '<button class="opt" data-i="'+i+'" type="button" style="font-size:24px;min-width:90px">'+(typeof v==='number'&&v<0?'−'+(-v):v)+'</button>';}).join('')+'</div></div>'+foot());bindOk();
+ cardEl.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){if(+b.dataset.i===2){setF('win');closeCard();finale();}else{msg('해치가 열리지 않는다. 그 숫자가 아니다.');wrong(false);}};});}
+/* ===== scene art ===== */
+function lamp(x,y,on){return '<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+(on?'#6ef2a6':'#ff5d8f')+'" stroke="#050914" stroke-width="2"'+(on?'':' class="blink"')+'/>';}
+function box(x,y,w,h,f,s,r){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r||6)+'" fill="'+f+'" stroke="'+(s||'#5ee7ff')+'" stroke-width="1.6"/>';}
+function artRobots(o){return '<g class="gl">'+[0,60,120].map(function(x){return '<g transform="translate('+x+' 10)">'+box(8,36,34,58,'#3a5a96')+box(12,8,26,26,'#d6e4ff','#5ee7ff',7)+'<circle cx="21" cy="21" r="4" fill="#0b1431"/><circle cx="30" cy="21" r="4" fill="#0b1431"/><rect x="0" y="46" width="9" height="34" rx="4" fill="#5a7ab8"/><rect x="41" y="46" width="9" height="34" rx="4" fill="#5a7ab8"/></g>';}).join('')+'</g>'+lamp(20,128,F('s1'));}
+function artLockers(o){var h='<g class="gl">';for(var i=0;i<3;i++)for(var j=0;j<4;j++)h+=box(4+i*38,6+j*30,34,26,'#1a2a55');h+='</g>';return h+lamp(60,136,F('s2'));}
+function artPower(o){var h='<g class="gl">'+box(0,0,120,120,'#12244a');for(var i=0;i<6;i++){h+='<rect x="'+(14+(i%3)*34)+'" y="'+(20+Math.floor(i/3)*44)+'" width="14" height="30" rx="4" fill="#0a1226" stroke="#5ee7ff"/><rect x="'+(16+(i%3)*34)+'" y="'+((i%2?26:42)+Math.floor(i/3)*44)+'" width="10" height="12" rx="3" fill="'+(F('s3')?'#6ef2a6':'#ffc857')+'"/>';}return h+'</g>'+lamp(60,134,F('s3'));}
+function artBeacon(o){return '<g class="gl"><rect x="30" y="70" width="40" height="50" rx="6" fill="#2a4a86" stroke="#5ee7ff"/><circle cx="50" cy="56" r="26" fill="#12244a" stroke="#5ee7ff" stroke-width="2"/><circle cx="50" cy="56" r="10" fill="'+(F('s4')?'#6ef2a6':'#ffc857')+'" class="blink"/><path d="M50 30V8M30 38L14 24M70 38L86 24" stroke="#5ee7ff" stroke-width="3"/></g>'+lamp(50,134,F('s4'));}
+function artFuel(o){var h='<g class="gl">';for(var i=0;i<3;i++)h+=box(6+i*36,10,30,100,'#16305e')+'<rect x="'+(10+i*36)+'" y="'+(40+i*8)+'" width="22" height="'+(66-i*8)+'" rx="4" fill="'+(F('s5')?'#6ef2a6':'#ff9a5d')+'" opacity=".85"/>';return h+'</g>'+lamp(55,130,F('s5'));}
+function artAirlock(o){var n=['s1','s2','s3','s4','s5'].filter(F).length;var h='<g class="gl">'+box(0,0,120,200,'#1a2c5a','#8fb4ff',10)+box(14,14,92,172,'#0e1a38','#5ee7ff',8)+'<path d="M60 14V186" stroke="#5ee7ff" stroke-width="2"/><circle cx="60" cy="100" r="14" fill="#12244a" stroke="#5ee7ff" stroke-width="2"/></g>';for(var i=0;i<5;i++)h+='<circle cx="'+(20+i*20)+'" cy="-12" r="6" fill="'+(i<n?'#6ef2a6':'#ff5d8f')+'" stroke="#050914" stroke-width="2"/>';return h;}
+function artDrone(o){return '<g class="flt"><ellipse cx="35" cy="28" rx="26" ry="14" fill="#3a5a96" stroke="#5ee7ff" stroke-width="1.6"/><circle cx="35" cy="26" r="7" fill="#ffc857"/><path d="M2 14h18M50 14h18" stroke="#8fb4ff" stroke-width="3"/><path d="M12 14v-6M58 14v-6" stroke="#8fb4ff" stroke-width="3"/></g>';}
+function artVent(o){return '<g class="gl">'+box(0,0,90,50,'#16264a')+'<path d="M8 14h74M8 25h74M8 36h74" stroke="#2c4a86" stroke-width="4"/></g>'+(found(2)?'':'<circle cx="82" cy="8" r="4" fill="#ffc857" class="blink"/>');}
+function artScanner(o){return '<g class="gl">'+box(0,0,100,70,'#1a2c5a')+box(10,10,80,40,'#06101f','#2c4a86',4)+'<path d="M16 30h14l6-14 10 26 8-12h20" stroke="#ff5d8f" stroke-width="2" fill="none"/></g>';}
+function artMonitor(o){return '<g class="gl">'+box(0,0,110,70,'#0a1226','#8fb4ff')+'<text x="55" y="42" text-anchor="middle" fill="#2c4a86" font-size="18">NO SIGNAL</text></g>';}
+function artGlint(o){return '<g class="blink"><path d="M20 2l4 14 14 4-14 4-4 14-4-14-14-4 14-4z" fill="#fff" opacity=".9"/></g>';}
+function artCryo(o){return '<g class="gl">'+box(0,0,120,150,'#1a2c5a','#8fb4ff',14)+box(14,14,92,100,'#0a1c3a','#5ee7ff',10)+'<ellipse cx="60" cy="64" rx="26" ry="36" fill="#7ad7ff" opacity=".25"/><circle cx="60" cy="130" r="5" fill="#ffc857" class="blink"/></g>';}
+function artCargo(o){var h='<g class="gl">';var c=['#3a5a96','#7a4a2a','#2a6a5a'];for(var i=0;i<3;i++)for(var j=0;j<2;j++)h+=box(4+i*68,8+j*70,62,64,c[(i+j)%3],'#ffc857',4)+'<path d="M'+(4+i*68)+' '+(8+j*70)+'l62 64M'+(66+i*68)+' '+(8+j*70)+'l-62 64" stroke="#050914" stroke-width="1.5" opacity=".5"/>';return h+'</g>'+lamp(105,152,F('p6'));}
+function artQuarters(o){var h='<g class="gl">';var cs=['#ff5d8f','#4a8aff','#e8f1ff','#7a7a8a'];for(var i=0;i<4;i++)h+=box(4+i*48,10,42,110,'#16264a',cs[i],6)+'<circle cx="'+(25+i*48)+'" cy="40" r="10" fill="'+cs[i]+'" opacity=".8"/>';return h+'</g>'+lamp(95,134,F('p7'));}
+function artScope(o){return '<g class="gl">'+box(0,60,140,130,'#16264a')+'<circle cx="70" cy="100" r="40" fill="#050c1c" stroke="#5ee7ff" stroke-width="3"/><circle cx="70" cy="100" r="22" fill="none" stroke="#2c4a86"/><path d="M70 60v80M30 100h80" stroke="#2c4a86"/><circle cx="84" cy="88" r="4" fill="#6ef2a6" class="blink"/></g>'+lamp(120,170,F('p8'));}
+function artSensors(o){var h='<g class="gl">'+box(0,0,120,150,'#12244a');for(var i=0;i<5;i++)h+='<rect x="'+(10+i*21)+'" y="14" width="12" height="100" rx="6" fill="#e8f1ff" stroke="#2c4a86"/><rect x="'+(13+i*21)+'" y="'+(40+i*6)+'" width="6" height="'+(74-i*6)+'" rx="3" fill="#5ee7ff"/>';return h+'</g>'+lamp(60,134,F('p9'));}
+function artLift(o){return '<g class="gl">'+box(0,0,100,190,'#1a2c5a','#8fb4ff',8)+'<path d="M50 6V184" stroke="#5ee7ff" stroke-width="2"/><text x="50" y="100" text-anchor="middle" fill="#ffc857" font-size="22">▲▼</text></g>';}
+function artCells(o){var h='<g class="gl">'+box(0,50,260,50,'#16264a')+box(0,0,120,50,'#12244a','#ffc857')+box(140,0,120,50,'#12244a','#5ee7ff')+'<text x="60" y="30" text-anchor="middle" fill="#ffc857" font-size="14">반응로 A</text><text x="200" y="30" text-anchor="middle" fill="#5ee7ff" font-size="14">반응로 B</text>';for(var i=0;i<8;i++)h+='<rect x="'+(12+i*30)+'" y="62" width="22" height="30" rx="4" fill="#ffc857" opacity=".85"/>';return h+'</g>'+lamp(240,100,F('p11'));}
+function artPanels(o){var h='<g class="gl">'+box(0,0,140,240,'#2a2036','#ff9a5d');for(var i=0;i<6;i++)h+=box(14+(i%2)*60,16+Math.floor(i/2)*60,52,48,'#3a2a4a','#ffc857',4)+'<text x="'+(40+(i%2)*60)+'" y="'+(46+Math.floor(i/2)*60)+'" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">'+BRK[i]+'</text>';return h+'</g>'+lamp(70,230,F('p12'));}
+function artCoolant(o){return '<g class="gl">'+box(0,10,120,190,'#12244a')+'<circle cx="60" cy="80" r="42" fill="#06101f" stroke="#5ee7ff" stroke-width="3"/><path d="M60 80l22-20" stroke="#ff5d8f" stroke-width="4"/><circle cx="60" cy="80" r="5" fill="#ffc857"/><rect x="20" y="140" width="80" height="14" rx="7" fill="#0a1226" stroke="#2c4a86"/><rect x="24" y="143" width="'+(F('p13')?72:30)+'" height="8" rx="4" fill="#5ee7ff"/></g>'+lamp(60,186,F('p13'));}
+function artDial(o){return '<g class="gl">'+box(0,10,130,190,'#12244a')+'<path d="M14 100q12-40 24 0t24 0t24 0t24 0" stroke="#6ef2a6" stroke-width="3" fill="none"/><circle cx="65" cy="150" r="22" fill="#0a1226" stroke="#ffc857" stroke-width="3"/><path d="M65 150l10-12" stroke="#ffc857" stroke-width="3"/></g>'+lamp(65,186,F('p14'));}
+function artModules(o){var h='<g class="gl">'+box(0,0,190,160,'#0e2a30','#5ee7ff');for(var i=0;i<3;i++)h+=box(14+i*58,24,48,70,'#16424a','#6ef2a6',4)+'<rect x="'+(24+i*58)+'" y="104" width="28" height="8" rx="3" fill="#6ef2a6"/>';return h+'</g>'+lamp(170,146,F('p16'));}
+function artSolarGrid(o){var h='<g class="gl">'+box(0,0,150,56,'#0e2a30');for(var i=0;i<6;i++)for(var j=0;j<2;j++)h+='<rect x="'+(10+i*22)+'" y="'+(8+j*22)+'" width="16" height="16" rx="3" fill="'+(F('p17')?'#ffc857':'#16424a')+'"/>';return h+'</g>'+lamp(135,48,F('p17'));}
+function artEngines(o){return '<g class="gl">'+box(0,20,140,220,'#102c34','#ff9a5d')+'<ellipse cx="42" cy="80" rx="22" ry="40" fill="#050c1c" stroke="#ff9a5d" stroke-width="2"/><ellipse cx="98" cy="80" rx="22" ry="40" fill="#050c1c" stroke="#5ee7ff" stroke-width="2"/>'+(F('p18')?'<ellipse cx="42" cy="80" rx="12" ry="26" fill="#ffc857" class="blink"/><ellipse cx="98" cy="80" rx="12" ry="26" fill="#5ee7ff" class="blink"/>':'')+'<text x="42" y="150" text-anchor="middle" fill="#ff9a5d" font-size="13">주 엔진</text><text x="98" y="150" text-anchor="middle" fill="#5ee7ff" font-size="13">보조 엔진</text></g>'+lamp(70,226,F('p18'));}
+function artHatch(o){return '<g class="gl">'+box(0,0,120,240,'#12244a','#ffc857',14)+box(14,24,92,100,'#06101f','#5ee7ff',46)+'<text x="60" y="84" text-anchor="middle" fill="#ffc857" font-size="14">구명정</text><path d="M60 140v70" stroke="#ffc857" stroke-width="3" stroke-dasharray="6 6"/></g>'+lamp(60,228,F('win'));}
+function artSafe(o){return '<g class="gl">'+box(0,0,110,110,'#1a3a44','#8fb4ff',10)+'<circle cx="55" cy="55" r="26" fill="#0a1c22" stroke="#ffc857" stroke-width="3"/><path d="M55 55l12-10" stroke="#ffc857" stroke-width="3"/></g>';}
+function artValve(o){return '<g class="gl"><rect x="44" y="0" width="12" height="40" fill="#8fb4ff"/><circle cx="50" cy="70" r="36" fill="#3a2a1a" stroke="#ff9a5d" stroke-width="4"/><path d="M50 40v60M20 70h60" stroke="#ff9a5d" stroke-width="5"/></g>';}
+function artChip(o){return '<g class="flt gl"><rect x="2" y="2" width="32" height="24" rx="4" fill="#5ee7ff" stroke="#fff" stroke-width="1.6"/><path d="M8 10h20M8 17h12" stroke="#0b1431" stroke-width="2"/></g>';}
+function artPlanet(i){return function(o){var c=['#ff9a5d','#6ef2a6','#a58bff','#5ee7ff','#ff5d8f'][i];return '<g class="gl"><circle cx="24" cy="24" r="22" fill="'+c+'" opacity=".85" stroke="#fff" stroke-opacity=".5"/>'+(i%2?'<ellipse cx="24" cy="24" rx="34" ry="7" fill="none" stroke="#fff" stroke-opacity=".6" transform="rotate(-20 24 24)"/>':'')+'<text x="24" y="29" text-anchor="middle" fill="#050914" font-size="8" font-weight="700">'+(found(8)?GH[i].v:'?')+'</text></g>';};}
+function defs(){return '<defs><linearGradient id="w0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14264e"/><stop offset="1" stop-color="#0a1226"/></linearGradient><linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241a52"/><stop offset="1" stop-color="#120e2c"/></linearGradient><linearGradient id="w2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2014"/><stop offset="1" stop-color="#180c08"/></linearGradient><linearGradient id="w3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e3038"/><stop offset="1" stop-color="#071419"/></linearGradient><radialGradient id="earth" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#6ad0ff"/><stop offset=".6" stop-color="#1d5fb0"/><stop offset="1" stop-color="#0a2a5a"/></radialGradient><radialGradient id="core" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2b0"/><stop offset=".4" stop-color="#ffb347"/><stop offset="1" stop-color="#ff5d2a" stop-opacity="0"/></radialGradient><clipPath id="win0"><rect x="330" y="50" width="300" height="170" rx="12"/></clipPath><clipPath id="win3"><rect x="240" y="40" width="480" height="170" rx="12"/></clipPath></defs>';}
+function stars(n,seed,x0,y0,w,h){var s='',a=seed;for(var i=0;i<n;i++){a=(a*9301+49297)%233280;var x=x0+a/233280*w;a=(a*9301+49297)%233280;var y=y0+a/233280*h;s+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="'+(i%5?1:1.6)+'" fill="#fff" opacity="'+(.4+(i%4)*.15)+'"/>';}return s;}
+/* ===== world / exploration ===== */
+var FL=440,PY=470,VW=960;
+var P={x:120,face:1,walkTo:null,pend:null,step:0,walking:false};
+var keys={left:0,right:0},cam=0;
+var LOGS={
+ t01:'📟 정거장 일지 #1\n뉴턴-7은 "수학으로 우주를 이해한다"는 목표로 지어진 연구 정거장이다. 관리 AI 아리는 승무원들에게 매일 수학 퀴즈를 내기로 유명했다.',
+ t02:'📟 정비 로그\n정비 로봇은 "전개하면 같은 식"끼리만 충전하도록 아리가 직접 규칙을 정했다. 아리의 메모: "모양은 달라도 값이 같으면 짝이에요."',
+ t03:'🎙 아리의 음성 메모 #1\n"누군가 제 암호를 풀어 줄까요? 저는 문을 잠그고 싶었던 게 아니에요. 수학을 아는 사람만 이 구역을 지나가게 했을 뿐이에요."',
+ t04:'📟 거주 모듈 안내\n우주인 격납실은 색으로 구분된다. 빨강, 파랑, 하양, 검정. 승무원이 식의 종류를 헷갈려서 아리가 문제로 만들어 버렸다고 한다.',
+ t05:'📟 항법사 메모\n항법 컴퓨터는 큰 수의 제곱의 차를 순식간에 계산한다. 비결은 a²−b²=(a+b)(a−b)라고 한다.',
+ t06:'🎙 아리의 음성 메모 #2\n"산소가 줄어드는 건 오류예요. 미안해요. 서둘러 주세요. 하지만 틀려도 괜찮아요. 포기하지만 않으면요."',
+ t07:'📟 에너지 코어 점검표\n두 반응로는 넣은 에너지 셀의 합이 0이 되도록 균형을 맞춰야 안정된다. 플러스와 마이너스가 서로를 지워 주는 셈이다.',
+ t08:'📟 기관사 메모\n냉각수 온도는 소수 첫째 자리까지만 조절된다. 다이얼을 급하게 돌리면 영하로 얼어붙으니 조심할 것.',
+ t09:'🎙 아리의 음성 메모 #3\n"코어 근처에는 제 기억 장치가 있어요. 제가 고장 난 건 아주 오래된 계산 오류 때문이에요. 부호 하나가 틀렸거든요."',
+ t10:'📟 관제 일지\n구명정은 단 한 척. 발사 순서가 틀리면 처음부터 다시 해야 한다. 공식은 외우기보다 직접 전개해 보면 오래 남는다.',
+ t11:'📟 선장 메모\n아리를 고치려면 정거장을 벗어나 지구 본부에서 재부팅해야 한다. 그러려면 누군가 이 구명정으로 데이터를 가져가야 한다.',
+ t12:'🎙 아리의 마지막 메모\n"이 메모를 읽고 있다면 거의 다 왔어요. 지구로 돌아가면 제 오류를 고쳐 주세요. 그리고… 고마워요."'};
+function logSvg(r,W){return '';}
+function term(id,x){return{id:id,name:'기록 단말',x:x,y:370,w:50,h:70,draw:function(){var rd=S.logs.indexOf(id)>=0;return '<g class="gl"><rect x="6" y="14" width="38" height="56" rx="5" fill="#16264a" stroke="#8fb4ff"/><rect x="12" y="22" width="26" height="22" rx="3" fill="#061024" stroke="#2c4a86"/><path d="M15 29h20M15 36h13" stroke="'+(rd?'#6ef2a6':'#ffc857')+'" stroke-width="2"/></g>'+(rd?'':'<text x="25" y="8" text-anchor="middle" fill="#ffc857" font-size="17" font-weight="700" class="blink">!</text>');},act:function(){if(S.logs.indexOf(id)<0){S.logs.push(id);save();blip();}openCard(hd('기록 단말')+'<div class="back" style="min-height:0">'+LOGS[id].replace(/\n/g,'<br>')+'</div><p class="msg" style="color:var(--mu)">발견한 기록 '+S.logs.length+'/12</p>'+foot());bindOk();renderUI0();}};}
+function renderUI0(){var d=$('mmcnt');if(d)d.textContent='기록 '+S.logs.length+'/12';}
+function tank(id,x){return{id:id,name:'산소 탱크',x:x,y:380,w:40,h:60,draw:function(){return '<g class="gl"><rect x="8" y="10" width="24" height="48" rx="9" fill="#2fd4a0" stroke="#fff" stroke-width="1.5"/><rect x="14" y="2" width="12" height="10" rx="3" fill="#8fb4ff"/><text x="20" y="40" text-anchor="middle" fill="#04261c" font-size="12" font-weight="700">O₂</text></g>';},show:function(){return S.got.indexOf(id)<0;},act:function(){S.got.push(id);S.o2=Math.min(100,S.o2+20);save();good();renderUI();toast('산소 탱크를 찾았다! 산소 +20');}};}
+function bgRoom(r){var W=ROOMS[r].W,h='',i,x;
+ var g=['w0','w1','w2','w3'][r],acc=['#5ee7ff','#a58bff','#ff9a5d','#6ef2a6'][r];
+ h+='<rect width="'+W+'" height="540" fill="url(#'+g+')"/>';
+ for(i=0;i<W/80;i++)h+='<rect x="'+(i*80+6)+'" y="262" width="68" height="170" rx="4" fill="none" stroke="'+acc+'" stroke-opacity=".22"/>';
+ h+='<rect width="'+W+'" height="26" fill="#050914" opacity=".7"/><path d="M0 40H'+W+'M0 52H'+W+'" stroke="#2c4a86" stroke-width="3" opacity=".7"/>';
+ if(r===0){for(x=540;x<W-500;x+=780){h+='<rect x="'+(x-8)+'" y="42" width="316" height="186" rx="16" fill="#071026" stroke="#8fb4ff" stroke-width="4"/><svg x="'+x+'" y="50" width="300" height="170" viewBox="0 0 300 170"><rect width="300" height="170" fill="#030816"/>'+stars(30,x%97+3,0,0,300,170)+'<circle cx="150" cy="200" r="140" fill="url(#earth)"/><path d="M70 150q40-30 90-6 30 16 60 60-80 40-170 10z" fill="#2f9a6a" opacity=".7"/></svg>';}
+  h+='<text x="200" y="20" fill="#5ee7ff" font-size="13" letter-spacing="4">DOCKING BAY 01</text><text x="'+(W-260)+'" y="20" fill="#ffc857" font-size="13" letter-spacing="4">AIRLOCK ▶</text>';}
+ if(r===1){for(x=520;x<W-300;x+=560){h+='<circle cx="'+x+'" cy="100" r="50" fill="#060a1c" stroke="#a58bff" stroke-width="6"/>'+stars(10,x%89+5,x-38,68,76,64);}
+  h+='<text x="200" y="20" fill="#a58bff" font-size="13" letter-spacing="4">HABITAT MODULE</text>';}
+ if(r===2){h+='<circle cx="2330" cy="170" r="170" fill="url(#core)" class="blink" style="animation-duration:3s"/><circle cx="2330" cy="170" r="52" fill="#fff6c0" opacity=".9"/><rect x="2306" y="26" width="48" height="90" fill="#5a3a22"/><rect x="2306" y="222" width="48" height="200" fill="#5a3a22"/>';for(x=200;x<W;x+=500)h+='<rect x="'+x+'" y="60" width="16" height="200" fill="#3a2418"/><rect x="'+(x-12)+'" y="150" width="40" height="12" fill="#5a3a22"/>';
+  h+='<text x="200" y="20" fill="#ff9a5d" font-size="13" letter-spacing="4">ENERGY CORE</text>';}
+ if(r===3){h+='<rect x="900" y="32" width="500" height="186" rx="16" fill="#030a10" stroke="#8fb4ff" stroke-width="4"/><svg x="908" y="40" width="484" height="170" viewBox="0 0 484 170"><rect width="484" height="170" fill="#02060c"/>'+stars(60,11,0,0,484,170)+'<circle cx="380" cy="160" r="90" fill="#7a5a3a"/><circle cx="360" cy="140" r="16" fill="#5a3f26"/></svg>';
+  h+='<text x="200" y="20" fill="#6ef2a6" font-size="13" letter-spacing="4">CONTROL ROOM</text><text x="'+(W-260)+'" y="20" fill="#ffc857" font-size="13" letter-spacing="4">ESCAPE POD ▶</text>';}
+ h+='<rect y="440" width="'+W+'" height="100" fill="'+['#0b1430','#120d2a','#1a0e0a','#08181e'][r]+'"/><path d="M0 440H'+W+'" stroke="#2c4a86" stroke-width="3"/>';
+ for(i=0;i<W/80;i++)h+='<path d="M'+(i*80)+' 440L'+(i*80-50+(i%8)*8)+' 540" stroke="#000" stroke-opacity=".3" stroke-width="2"/>';
+ h+='<path d="M0 500H'+W+'" stroke="'+acc+'" stroke-opacity=".25" stroke-width="2" stroke-dasharray="40 30"/>';
+ return h;}
+function playerSvg(){return '<g id="pl"><g id="plf"><ellipse cx="0" cy="2" rx="24" ry="5" fill="#000" opacity=".4"/><g id="lgA"><rect x="-10" y="-42" width="12" height="42" rx="5" fill="#b9c7e6" stroke="#5ee7ff" stroke-width="1"/></g><g id="lgB"><rect x="-2" y="-42" width="12" height="42" rx="5" fill="#d6e4ff" stroke="#5ee7ff" stroke-width="1"/></g><rect x="-30" y="-84" width="16" height="38" rx="5" fill="#8fa6cf" stroke="#5ee7ff"/><rect x="-18" y="-86" width="36" height="48" rx="11" fill="#e8f1ff" stroke="#5ee7ff" stroke-width="1.6"/><rect x="-6" y="-72" width="18" height="10" rx="3" fill="#2c4a86"/><circle cx="4" cy="-102" r="19" fill="#e8f1ff" stroke="#5ee7ff" stroke-width="1.6"/><ellipse cx="11" cy="-102" rx="12" ry="10" fill="#0b1431" stroke="#5ee7ff"/><ellipse cx="14" cy="-105" rx="4" ry="3" fill="#5ee7ff" opacity=".6"/></g></g>';}
+function frontPx(){return P.x;}
+function station(k,id,name,x,y,w,h,art,fn){return{id:id,name:name,x:x,y:y,w:w,h:h,draw:art,act:fn,sk:k};}
+function src(k,id,name,x,y,w,h,art,fn){return{id:id,name:name,x:x,y:y,w:w,h:h,draw:art,show:function(){return !found(k);},act:fn};}
+function chip(k,x,y){return{id:'chip'+k,name:'데이터 카드',x:x,y:y,w:36,h:28,draw:artChip,show:function(){return !found(k)&&F(SOLVED[k-1]);},act:function(){getCard(k);}};}
+var ROOMS=[];
+ROOMS[0]={W:3200,start:120,intro:'철컥! 도킹 베이의 문이 잠겼다. 좌우로 걸어 다니며 데이터 카드와 장치를 찾아보자. 에어록은 저 멀리 오른쪽 끝에 있다.',objs:[
+ term('t01',230),
+ src(2,'vent','환기구 덮개',330,90,90,50,artVent,function(){miniTap('환기구 덮개','나사를 풀어 덮개를 열자. 세 번 돌리면 된다.',3,function(){getCard(2,'환기구 안쪽에 데이터 카드가 끼어 있었다!');});}),
+ station(1,'robots','정비 로봇',500,290,170,150,artRobots,openRobots),
+ tank('o2a',720),
+ src(1,'drone','정찰 드론',780,130,70,50,artDrone,function(){miniTiming('정찰 드론 포획','드론이 초록 구간을 지날 때 "지금!"을 눌러 붙잡자.',function(){getCard(1,'붙잡힌 드론의 배에서 데이터 카드가 떨어졌다!');});}),
+ station(2,'lockers','보관함',900,300,120,140,artLockers,openLockers),
+ term('t02',1060),
+ src(3,'scan','고장 난 스캐너',1150,110,100,70,artScanner,function(){miniHold('스캐너 재부팅','재부팅 버튼을 꾹 누르고 있자.',1500,function(){getCard(3,'스캐너가 재부팅되며 데이터 카드를 뱉어냈다!');});}),
+ station(3,'power','전원 패널',1280,300,120,140,artPower,openPower),
+ station(4,'beacon','도킹 비콘',1600,320,100,130,artBeacon,openBeacon),
+ term('t03',1850),
+ tank('o2b',1950),
+ src(5,'glint','창가의 반짝임',2220,170,40,34,artGlint,function(){miniTiming('창가의 반짝임','반짝이는 물체를 정확한 타이밍에 잡자.',function(){getCard(5,'우주 유영 중이던 데이터 카드를 낚아챘다!');});}),
+ src(4,'mon','꺼진 모니터',2520,110,110,70,artMonitor,function(){miniTap('꺼진 모니터','모니터를 두드려 전원을 깨우자. 다섯 번!',5,function(){getCard(4,'모니터가 켜지며 데이터 카드가 출력되었다!');});}),
+ station(5,'fuel','연료 저장고',2640,300,110,140,artFuel,openFuel),
+ station(0,'airlock','에어록',3020,240,120,200,artAirlock,airlock)]};
+ROOMS[1]={W:3000,start:120,intro:'2층 거주 모듈. 규칙적인 기계음이 멀리서 들린다. 복도를 따라 오른쪽으로 걸어가며 살펴보자.',objs:[
+ term('t04',220),
+ src(6,'cryo','냉동 캡슐',300,110,120,150,artCryo,function(){miniTiming('냉동 캡슐','캡슐 잠금이 풀리는 순간(초록 구간)에 버튼을 눌러라.',function(){getCard(6,'캡슐 안에 얼어 있던 데이터 카드를 꺼냈다!');});}),
+ station(6,'cargo','화물 컨테이너',480,290,210,150,artCargo,openCargo),
+ chip(7,700,400),
+ station(7,'quarters','우주인 격납실',800,300,190,150,artQuarters,openQuarters),
+ chip(8,1000,410),
+ term('t05',1090),
+ station(8,'scope','항법 콘솔',1180,250,140,190,artScope,function(){toast(found(8)?'위쪽 창밖의 행성들을 눌러 스캔하자.':'항법 콘솔이 꺼져 있다. 단서가 필요하다.');}),
+ chip(9,1330,400),
+ tank('o2c',1960),
+ station(9,'sensors','온도 센서',2050,280,120,150,artSensors,openSensors),
+ chip(10,2180,400),
+ term('t06',2400),
+ tank('o2d',2560),
+ station(10,'lift1','중력 승강기',2700,250,100,190,artLift,function(){openLift(10);})].concat([0,1,2,3,4].map(function(i){var xs=[1380,1500,1620,1740,1860],ys=[70,130,80,140,90];return{id:'pl'+i,name:'행성',x:xs[i],y:ys[i],w:48,h:48,draw:artPlanet(i),show:function(){return !F('p8')&&S.gh.indexOf(i)<0;},act:function(){planetAct(i);}};}))};
+ROOMS[2]={W:3000,start:120,intro:'지하 2층 에너지 코어. 저 멀리 코어가 불안하게 깜빡인다. 반응로, 소수 패널, 냉각 조절기, 주파수 다이얼을 찾아보자.',objs:[
+ term('t07',220),
+ src(11,'valve','압력 밸브',300,100,100,110,artValve,function(){miniHold('압력 밸브','밸브를 꾹 눌러 돌리자. 중간에 놓치면 처음부터다.',1800,function(){getCard(11,'밸브 뒤 틈에서 데이터 카드가 튀어나왔다!');});}),
+ station(11,'cells','에너지 셀 분배',450,340,270,110,artCells,openCells),
+ chip(12,732,410),
+ station(12,'panels','소수 패널',900,200,140,250,artPanels,openPanels),
+ chip(13,1052,410),
+ term('t08',1150),
+ tank('o2e',1260),
+ station(13,'coolant','냉각 조절기',1400,240,120,210,artCoolant,openCoolant),
+ chip(14,1532,410),
+ station(14,'dial','주파수 다이얼',1900,240,130,210,artDial,openDial),
+ chip(15,2042,410),
+ term('t09',2250),
+ tank('o2f',2450),
+ station(15,'lift2','중력 승강기',2700,250,100,190,artLift,function(){openLift(15);})]};
+ROOMS[3]={W:2800,start:120,intro:'지하 1층 관제실. 저 끝에 구명정 해치가 있다. 관제 모듈, 태양광 패널 격자, 엔진 제어부를 지나가야 한다.',objs:[
+ term('t10',220),
+ src(16,'safe','비밀 금고',300,100,110,110,artSafe,function(){miniTap('비밀 금고','금고 다이얼을 돌려 열자. 네 번 돌리면 된다.',4,function(){getCard(16,'금고 속에 데이터 카드가 들어 있었다!');});}),
+ station(16,'modules','관제 모듈',460,290,190,160,artModules,openModules),
+ chip(17,662,400),
+ station(17,'solar','태양광 패널 격자',900,384,150,60,artSolarGrid,openSolar),
+ chip(18,1062,410),
+ term('t11',1150),
+ tank('o2g',1300),
+ station(18,'engines','엔진 제어부',1500,200,140,240,artEngines,openEngines),
+ chip(19,1652,410),
+ tank('o2h',1800),
+ term('t12',2050),
+ station(19,'hatch','구명정 해치',2450,200,120,240,artHatch,openPod)]};
+function objs(){return ROOMS[S.r].objs.filter(function(o){return !o.show||o.show();});}
+var E={};
+function renderScene(){var R=ROOMS[S.r],W=R.W,h=defs()+'<g id="far">'+stars(Math.round(W/40),S.r*31+5,0,20,960+W*.25,400)+'</g><g id="world">'+bgRoom(S.r);
+ var os=objs();os.forEach(function(o){var nm=typeof o.name==='function'?o.name():o.name;h+='<g class="hs" data-id="'+o.id+'" tabindex="0" role="button" aria-label="'+nm+'" transform="translate('+o.x+','+o.y+')">'+(o.draw?o.draw(o):'')+'<rect class="hl" x="-4" y="-4" width="'+(o.w+8)+'" height="'+(o.h+8)+'" rx="8"/><rect width="'+o.w+'" height="'+o.h+'" fill="transparent"/><text class="lb" x="'+o.w/2+'" y="'+(o.h+17)+'">'+nm+'</text></g>';});
+ h+=playerSvg()+'</g>';$('sc').innerHTML=h;
+ E.world=$('world');E.far=$('far');E.pl=$('pl');E.lgA=$('lgA');E.lgB=$('lgB');E.near=null;E.hs={};[].forEach.call($('sc').querySelectorAll('.hs'),function(g){E.hs[g.dataset.id]=g;});
+ var m='';R.objs.forEach(function(o){if(o.sk!==undefined){var ok=o.sk===0?['s1','s2','s3','s4','s5'].every(F):F(SOLVED[o.sk]);m+='<i style="left:'+((o.x+o.w/2)/W*100).toFixed(1)+'%;background:'+(ok?'#6ef2a6':'#ff5d8f')+'"></i>';}});
+ $('mmk').innerHTML=m+'<b id="mmp"></b>';renderUI0();applyView();}
+function cxo(o){return o.x+o.w/2;}
+function near(o){return Math.abs(P.x-cxo(o))<o.w/2+70;}
+function nearest(){var best=null,bd=1e9;objs().forEach(function(o){if(!near(o))return;var d=Math.abs(P.x-cxo(o));if(d<bd){bd=d;best=o;}});return best;}
+function applyView(){var W=ROOMS[S.r].W;cam=Math.max(0,Math.min(W-VW,P.x-VW/2));if(!E.world)return;E.world.setAttribute('transform','translate('+(-cam).toFixed(1)+' 0)');E.far.setAttribute('transform','translate('+(-cam*.25).toFixed(1)+' 0)');
+ E.pl.setAttribute('transform','translate('+P.x.toFixed(1)+' '+PY+') scale('+P.face+' 1)');var a=P.walking?Math.sin(P.step)*28:0;E.lgA.setAttribute('transform','rotate('+a.toFixed(1)+' 0 -42)');E.lgB.setAttribute('transform','rotate('+(-a).toFixed(1)+' 0 -42)');
+ var n=nearest(),id=n?n.id:null;if(id!==E.near){if(E.near&&E.hs[E.near])E.hs[E.near].classList.remove('near');if(id&&E.hs[id])E.hs[id].classList.add('near');E.near=id;}
+ var mp=$('mmp');if(mp)mp.style.left=(P.x/W*100).toFixed(1)+'%';}
+function update(dt){var W=ROOMS[S.r].W;P.walking=false;
+ if(!isOpen()&&!screensOn()&&!fading){var v=keys.right-keys.left;
+  if(v){P.walkTo=null;P.pend=null;}else if(P.walkTo!=null){var d=P.walkTo-P.x;if(Math.abs(d)<6){P.walkTo=null;if(P.pend){var o=P.pend;P.pend=null;if(near(o))o.act(o);}}else v=Math.sign(d);}
+  if(v){P.x+=v*250*dt;P.face=v;P.walking=true;P.step+=dt*11;if(Math.floor(P.step/Math.PI)!==Math.floor((P.step-dt*11)/Math.PI))tone(110,.03,'square',.015);}
+  P.x=Math.max(40,Math.min(W-40,P.x));}
+ applyView();}
+var last=0;function frame(ts){var t=ts/1000,dt=Math.min(.05,t-(last||t));last=t;update(dt);requestAnimationFrame(frame);}
+/* ===== room change / end ===== */
+var fading=false;
+function go(r){if(fading)return;fading=true;$('fade').style.opacity=1;blip();setTimeout(function(){S.r=r;P.x=ROOMS[r].start;P.walkTo=null;P.pend=null;save();renderUI();$('fade').style.opacity=0;fading=false;toast(ROOMS[r].intro);},600);}
+function finale(){good();toast('구명정 해치가 열린다! 정거장을 벗어나 지구로 향한다…');setTimeout(showWin,2400);}
+function showWin(){var sec=Math.round((Date.now()-S.t0)/1000),m=Math.floor(sec/60);
+ $('winStory').innerHTML='구명정이 정거장을 벗어나자 창밖으로 푸른 지구가 커진다. 통신기에서 아리의 목소리가 흘러나왔다. "수학을 푸는 승무원은 처음이에요. 시스템을 복구했어요. 고마워요."<br><br>걸린 시간 <b>'+m+'분 '+(sec%60)+'초</b> · 경보 <b>'+S.errs+'번</b> · 힌트 <b>'+S.hints+'번</b> · 발견한 기록 <b>'+S.logs.length+'/12</b><br><b>우주정거장 탈출 성공!</b>';$('win').hidden=false;}
+/* ===== hints ===== */
+function stages(){var r=S.r,a=[];
+ if(r===0){
+  if(!found(1))a.push(['a1','정찰 드론',['도킹 베이 위쪽에 정찰 드론이 떠다닌다.','드론을 눌러 초록 구간에서 "지금!"을 누르자.']]);
+  if(!found(2))a.push(['a2','환기구',['왼쪽 위 환기구 덮개가 헐겁다.','덮개를 눌러 세 번 돌리자.']]);
+  if(!found(3))a.push(['a3','스캐너',['꺼진 스캐너가 있다.','스캐너를 누르고 재부팅 버튼을 꾹 누르고 있자.']]);
+  if(!found(4))a.push(['a4','모니터',['오른쪽 끝의 꺼진 모니터.','모니터를 눌러 다섯 번 두드리자.']]);
+  if(!found(5))a.push(['a5','창가',['창 아래에 무언가 반짝인다.','반짝임을 눌러 타이밍을 맞추자.']]);
+  if(found(1)&&!F('s1'))a.push(['b1','정비 로봇',['(x+3)², (x−2)(x+2), (x+1)(x+4)를 각각 전개해 보자.','(x+3)² → x²+6x+9, (x−2)(x+2) → x²−4, (x+1)(x+4) → x²+5x+4']]);
+  if(found(2)&&!F('s2'))a.push(['b2','보관함',['x²±2ax+a² 꼴, 즉 (□±△)²로 나타내진다.','x²+4x+4, x²−6x+9, 9x²+6x+1, 4x²−12x+9']]);
+  if(found(3)&&!F('s3'))a.push(['b3','전원 패널',['곱이 24인 두 자연수: (1,24), (2,12), (3,8), (4,6).','k = 25, 14, 11, 10']]);
+  if(found(4)&&!F('s4'))a.push(['b4','도킹 비콘',['1002×998 = (1000+2)(1000−2) = 1000²−2² = 999996.','9 → 9 → 9 → 9 → 9 → 6']]);
+  if(found(5)&&!F('s5'))a.push(['b5','연료 저장고',['(x+3)(x−5) = x²−2x−15이므로 a=−2, b=−15.','ab = 30. 예를 들어 6, 5를 고르면 된다. (곱이 같으면 다른 조합도 된다.)']]);
+  if(['s1','s2','s3','s4','s5'].every(F))a.push(['b6','에어록',['잠금이 모두 풀렸다. 오른쪽 에어록을 누르자.']]);return a;}
+ if(r===1){if(!found(6))return[['c1','냉동 캡슐',['왼쪽 위 냉동 캡슐에 무언가 들어 있다.','캡슐을 눌러 초록 구간에서 버튼을 누르자.']]];
+  if(!F('p6'))return[['c2','화물 컨테이너',['옳지 않은 식은 다시 전개해 보면 알 수 있다.','x²+6x+9=(x+3)², x²−x−6=(x−3)(x+2), x²−4x+4=(x−2)² 이므로 ③, ⑤, ⑥ 컨테이너만 투기하자.']]];
+  if(!found(7))return[['c3','화물 옆',['컨테이너 옆에 떠 있는 데이터 카드를 줍자.']]];
+  if(!F('p7'))return[['c4','우주인 격납실',['A=(x+5)², B=(x+7)(x−7), D=3x(x+2).','A 빨강, B 파랑, C 하양, D 검정, E 하양.']]];
+  if(!found(8))return[['c5','격납실 옆',['격납실 옆 데이터 카드를 줍자.']]];
+  if(!F('p8'))return[['c6','행성 스캔',['a²−b²=(a+b)(a−b). 15²−5²=200, 32²−28²=240, 101²−99²=400, 63²−37²=2600, 75²−25²=5000.','15²−5² → 32²−28² → 101²−99² → 63²−37² → 75²−25²']]];
+  if(!found(9))return[['c7','항법 콘솔 옆',['콘솔 옆 데이터 카드를 줍자.']]];
+  if(!F('p9'))return[['c8','온도 센서',['a²±2ab+b²=(a±b)². 각각 40²=1600, 50²=2500, 100²=10000, 70²=4900, 15²=225.','14²+… → 37²+… → 55²−… → 73²−… → 98²+…']]];
+  if(!found(10))return[['c9','센서 옆',['온도 센서 옆 데이터 카드를 줍자.']]];
+  return[['c10','승강기',['(x+5)(x+b)=x²+(5+b)x+5b에서 5b=−10.','b = −2. 지하 2층!']]];}
+ if(r===2){if(!found(11))return[['d1','압력 밸브',['왼쪽 위 압력 밸브가 수상하다.','밸브를 눌러 꾹 누르고 있자.']]];
+  if(!F('p11'))return[['d2','에너지 셀',['11번 (1), (2)의 값은 모두 0이다.','+3, −5, +4, −2가 한 반응로. 나머지 넷이 다른 반응로. (합이 0이면 다른 조합도 된다.)']]];
+  if(!found(12))return[['d3','셀 옆',['에너지 셀 옆 데이터 카드를 줍자.']]];
+  if(!F('p12'))return[['d4','소수 패널',['x²+x = x(x+1) = 20×21 = 420 = 2²×3×5×7.','2는 2번, 3은 1번, 5는 1번, 7은 1번 누르고 메인 스위치.']]];
+  if(!found(13))return[['d5','패널 옆',['패널 옆 데이터 카드를 줍자.']]];
+  if(!F('p13'))return[['d6','냉각 조절기',['x²−y² = (x+y)(x−y).','(−2)×0.6 = −1.2 °C.']]];
+  if(!found(14))return[['d7','조절기 옆',['냉각 조절기 옆 데이터 카드를 줍자.']]];
+  if(!F('p14'))return[['d8','주파수 다이얼',['16=4², x²+kx+16=(x±4)²이 되려면 k=±8.','양수이므로 k = 8.']]];
+  if(!found(15))return[['d9','다이얼 옆',['다이얼 옆 데이터 카드를 줍자.']]];
+  return[['d10','승강기',['x²−5x+6=(x−2)(x−3)이므로 a=2, b=3.','a−b = −1. 지하 1층!']]];}
+ if(!found(16))return[['e1','비밀 금고',['왼쪽 위 비밀 금고.','금고를 눌러 네 번 돌리자.']]];
+ if(!F('p16'))return[['e2','관제 모듈',['(x+3)(x−3)=x²−9.','괄호 안에 x+3과 x−3, 바깥에 x²+9. 결과는 x⁴−81.']]];
+ if(!found(17))return[['e3','모듈 옆',['관제 모듈 옆 데이터 카드를 줍자.']]];
+ if(!F('p17'))return[['e4','태양광 격자',['x²−6x+9=(x−3)²이므로 x=6일 때 3²=9.','3×3 정사각형으로 패널 9개!']]];
+ if(!found(18))return[['e5','격자 옆',['태양광 격자 옆 데이터 카드를 줍자.']]];
+ if(!F('p18'))return[['e6','두 엔진',['x³+x²−4x−4 = x²(x+1)−4(x+1) = (x+1)(x+2)(x−2).','x³−x²−4x+4 = x²(x−1)−4(x−1) = (x−1)(x+2)(x−2). 주 엔진: x+1, x+2, x−2 / 보조 엔진: x−1, x+2, x−2']]];
+ if(!found(19))return[['e7','엔진 옆',['엔진 옆 데이터 카드를 줍자.']]];
+ return[['e8','구명정 해치',['(a+b)² − (a−b)² = 4ab.','a+b=−1 → 1 → a−b=5 → 25 → 1−25=−24 → 4ab=−24. 답은 −24.']]];}
+function openHints(){var st=stages(),h=hd('아리의 도움말')+lead('통신 채널을 열어 도움말을 듣는다. 들을 때마다 기록된다.');if(!st.length)h+='<div class="hint">지금은 앞으로 나아가면 된다.</div>';
+ st.forEach(function(s){var n=S.hn[s[0]]||0;h+='<div class="hint"><b>'+s[1]+'</b>';for(var i=0;i<n;i++)h+='<div>• '+s[2][i]+'</div>';if(n<s[2].length)h+='<div style="margin-top:6px"><button class="btn ghost" data-h="'+s[0]+'" type="button">'+(n?'더 듣기':'들어 보기')+' ('+n+'/'+s[2].length+')</button></div>';h+='</div>';});
+ openCard(h+foot());bindOk();cardEl.querySelectorAll('[data-h]').forEach(function(b){b.onclick=function(){S.hn[b.dataset.h]=(S.hn[b.dataset.h]||0)+1;S.hints++;save();openHints();};});}
+function openNB(){var h=hd('카드첩')+lead('찾은 카드를 눌러 다시 본다. 초록색 카드는 암호까지 푼 카드.')+'<div class="nbg">';for(var k=1;k<=19;k++){var g=found(k);h+='<div class="nb'+(g?' got':'')+(g&&F(SOLVED[k])?' sol':'')+'" '+(g?'data-k="'+k+'" role="button" tabindex="0"':'')+'>'+(g?k:'?')+'</div>';}
+ openCard(h+'</div>'+foot());bindOk();cardEl.querySelectorAll('[data-k]').forEach(function(e){e.onclick=function(){showProb(+e.dataset.k);};});}
+function renderUI(){$('where').textContent=WHERE[S.r];$('o2Bar').style.width=S.o2+'%';$('o2w').classList.toggle('low',S.o2<35);var f='';for(var k=1;k<=19;k++){var g=found(k);f+='<div class="cd'+(g?' got':'')+(g&&F(SOLVED[k])?' sol':'')+'" '+(g?'data-k="'+k+'" role="button" tabindex="0" title="'+k+'번 카드"':'')+'>'+k+'</div>';}$('deck').innerHTML=f;renderScene();}
+$('deck').onclick=function(e){var d=e.target.closest('[data-k]');if(d&&!isOpen())showProb(+d.dataset.k);};
+$('hintBtn').onclick=openHints;$('nbBtn').onclick=openNB;$('sndBtn').onclick=function(){SND=!SND;this.textContent=SND?'소리 켬':'소리 끔';if(SND)bgStart();else bgStop();};
+/* ===== input ===== */
+function actNear(){var o=nearest();if(o){P.walkTo=null;P.pend=null;o.act(o);}else toast('손이 닿는 곳에 살펴볼 것이 없다. 좌우로 걸어 다니며 반짝이는 것을 찾아보자.');}
+function toWorld(e){var r=$('sc').getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*VW+cam,y:(e.clientY-r.top)/r.height*540};}
+$('sc').addEventListener('click',function(e){if(isOpen()||screensOn()||fading)return;var g=e.target.closest('.hs'),W=ROOMS[S.r].W;
+ if(g){var o=objs().filter(function(x){return x.id===g.dataset.id;})[0];if(o){if(near(o)){P.walkTo=null;P.pend=null;o.act(o);}else{P.walkTo=cxo(o);P.pend=o;}return;}}
+ P.walkTo=Math.max(40,Math.min(W-40,toWorld(e).x));P.pend=null;});
+var KM={ArrowLeft:'left',a:'left',A:'left',ArrowRight:'right',d:'right',D:'right'};
+document.addEventListener('keydown',function(e){if(screensOn())return;if(isOpen()){if(e.key==='Escape')closeCard();return;}var tg=e.target&&e.target.tagName;
+ var k=KM[e.key];if(k){keys[k]=1;P.face=k==='left'?-1:1;e.preventDefault();return;}
+ if(tg==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
+ if(e.key==='e'||e.key==='E'||e.key===' '||e.key==='Enter'){actNear();e.preventDefault();}});
+document.addEventListener('keyup',function(e){var k=KM[e.key];if(k)keys[k]=0;});
+window.addEventListener('blur',function(){keys.left=keys.right=0;});
+document.querySelectorAll('.cb').forEach(function(b){var k=b.dataset.k;b.addEventListener('pointerdown',function(e){e.preventDefault();if(isOpen())return;if(k==='act'){actNear();return;}keys[k]=1;P.walkTo=null;P.pend=null;P.face=k==='left'?-1:1;});['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,function(){if(keys[k]!==undefined)keys[k]=0;});});});
+/* ===== start ===== */
+function start(n){bgStart();if(n){try{localStorage.removeItem(KEY);}catch(e){}S=fresh();}S.started=true;$('intro').hidden=true;$('win').hidden=true;P.x=n?ROOMS[S.r].start:(S.x||ROOMS[S.r].start);P.walkTo=null;P.pend=null;save();renderUI();if(S.win){showWin();return;}toast(n||!S.probs.length?ROOMS[S.r].intro:'다시 정거장으로 돌아왔다…');}
+load();if(S.started){$('startBtn').textContent='이어서 하기';$('newBtn').hidden=false;}
+$('startBtn').onclick=function(){start(false);};$('newBtn').onclick=function(){start(true);};$('againBtn').onclick=function(){start(true);};
+P.x=S.x||ROOMS[S.r].start;renderUI();requestAnimationFrame(frame);
+window.__G={get S(){return S;},P:P,go:go,objs:objs,near:near};
+</script>
+</body>
+</html>
